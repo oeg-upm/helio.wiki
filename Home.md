@@ -2,6 +2,30 @@ Welcome to the Helio wiki!
 
 ## [Mappings](#mappings)
 
+Mappings in Helio are built upon 3 concepts: Connectors, Datasources, and Resource Rules. The connectors
+
+### Defining Connectors
+Connectors are specified as the following example shows:
+````
+ "connector"  : {
+         "arguments" : ["https://datos.madrid.es/egob/catalogo/200073-5-puntos-transporte-navegadores.kml"],
+         "type" : "URLConnector",
+  }
+````
+The previous connector describes how to access a file that is published online, it can be observed  that 
+
+
+
+
+### Defining Datasources
+
+### Defining Resource Rules
+
+### Defining a mapping
+
+### Compatibility with other languages
+
+
 ## [Use Cases](#use-cases)
 The following section provides a ready-to-run set of use cases in which Helio was used to publish Knowledge Graphs from heterogeneous sources:
 
