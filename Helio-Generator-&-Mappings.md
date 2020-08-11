@@ -1,5 +1,9 @@
 Helio generator is able to produce RDF from a set of heterogeneous data sources relying its own mappings. Additionally, the generator is easily extendable with plugins that allow retrieving data from new sources (like blockchains, or web APIs that produce enhanced data).
 
+Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software.
+ 
+ ## Getting started with Helio
+ Download the latest Helio Generator Jar
 
  ## Helio Mappings
 
@@ -10,6 +14,8 @@ Mappings in Helio are built upon 3 concepts:
 * Resource Rules: define how data is translated from the original format into RDF
 
 * Linking Rules: define fuzzy rules to link the resources within the RDF data generated 
+
+Each of these concepts can be defined in the same Json document encoding the mapping, or each can be defined in different files and Helio will read the different files and put them toghether.
 
 ### Defining a Data Source
 Helio expects a Data Source to be submitted as a JSON document. Let's use the following Data Source example to illustrate how to define a Data Source:
@@ -26,11 +32,11 @@ Helio expects a Data Source to be submitted as a JSON document. Let's use the fo
 `````
 As it can be observed, the key **datasources** encodes an array of Data Sources, for the sake of this example only one was defined. The mandatory keys for a Data Source are:
 
-* **id** which uniquely identifies this Data Source
+* **id** uniquely identifies this Data Source
 * **handler** that defines the type of data handler to be used and its inputs
 * **provider** that defines the type of the data provider and its inputs. 
 
-The list of Data Providers and Data Handlers available along with the expected inputs are explained in the Tables below. Consider that in the tables some values are between brackets **[ ]**, in this cases the user must replace the whole expression (brackets included) for a valid input. For instance, the specification of the Json Handler **{ "type" : "JsonHandler", "iterator" : "[A valid Json Path]"}** has the expression **[A valid Json Path]**, to instantiate the specification a user should replace  **[A valid Json Path]** for a valid Json Path; for instance, **{ "type" : "JsonHandler", "iterator" : "$.epw[*]"}**.
+The list of Data Providers and Data Handlers available along with the expected inputs are explained in the Tables below. Consider that in the tables some values are between brackets *[ ]*, in this cases the user must replace the whole expression (brackets included) for a valid input. For instance, the specification of the Json Handler *{ "type" : "JsonHandler", "iterator" : "[A valid Json Path]"}* has the expression *[A valid Json Path]*, to instantiate the specification a user should replace  *[A valid Json Path]* for a valid Json Path; for instance, *{ "type" : "JsonHandler", "iterator" : "$.epw[\*]"}*.
 
 
 | DataHandler |               Description               |                         Specification                         |
@@ -73,17 +79,25 @@ Helio expects a Resource Rule to be submitted as a JSON document. Let's use the 
 ````
 As it can be observed, the key **resource_rules** encodes an array of Resource Rules, for the sake of this example only one was defined. The mandatory keys for a Resource Rule are:
 * **id** which uniquely identifies this Resource Rule
-* **datasource_ids** defines an array that contains the **ids** of the Data Sources from where data will be took for been translated into RDF
-* **subject** is a evaluable expression, in which the reference to data is encoded between **{** and **}** and functions are expressed between **[** and **]**
+* **datasource_ids** defines an array that contains the *ids* of the Data Sources from where data will be took for been translated into RDF
+* **subject** is a evaluable expression, in which the reference to data is encoded between *{* and *}* and functions are expressed between *[* and *]*
 * **predicate** is an array of translation rules.
 
 The translation rules are Json documents that specify a predicate and object that is related to the previous specified subject. The mandatory keys for the translation rules are:
-* **predicate** and **object** are evaluable expressions, in which the reference to data is encoded between **{** and **}** and functions are expressed between **[** and **]**
+* **predicate** and **object** are evaluable expressions, in which the reference to data is encoded between *{* and *}* and functions are expressed between *[* and *]*
 * **is_literal** is a boolean that specifies whether the triple conformed by the predicate and the object refers to a data type (literal) or an object type (relationship to another URI).
 * Optionally, **datatype** allows to define the datatype of a literal and **lang** allows to define the language in which the literal is expressed.
  
-*NOTE:* prefixes are not allowed in the mappings
+**NOTE:** prefixes are not allowed in the mappings
 
-### Defining a mapping
+Notice that the **subject**, **predicate**, and **object** are evaluable expressions. This kind of expressions can be constant, like *https://bimerr.iot.linkeddata.es/def/weather#DryBulbTemperature*; contain any number of data references, like *https://bimerr.iot.linkeddata.es/weather/{$.city}/{$.Year}-{$.Month}-{$.Day}-{$.Hour}*; or contain functions, like *https://bimerr.iot.linkeddata.es/weather/[lower({$.city})]/[trim({$.Year})]-[trim({$.Month})]-[hash(concat({$.Day},{$.Hour}))]*. The list of available functions and their input is [specified here](http://www.h2database.com/html/functions.html), consider that functions are independent from lower or upper case, and thus, the functions *CONCAT* and *concat* will work.
+
+### Defining Linking Rules
+
+*TDB*
+
+##  Helio Mappings as ORM
+The mappings passed as Json documents to set up the Helio generator can be also instantiated at code level
+
 
 ### Compatibility with other languages
