@@ -24,7 +24,13 @@ Helio expects a Data Source to be submitted as a JSON document. Let's use the fo
     ]
 }
 `````
-As it can be observed, the key **datasources** encodes an array of Data Sources, for the sake of this example only one was defined. The mandatory keys for a Data Source are **id** which uniquely identifies this Data Source, **handler** that defines the type of data handler to be used and its inputs, and **provider** that defines the type of the data provider and its inputs. The list of Data Providers and Data Handlers available along with the expected inputs are explained in the Tables below. Consider that in the tables some values are between brackets **[ ]**, in this cases the user must replace the whole expression (brackets included) for a valid input. For instance, the specification of the Json Handler **{ "type" : "JsonHandler", "iterator" : "[A valid Json Path]"}** has the expression **[A valid Json Path]**, to instantiate the specification a user should replace  **[A valid Json Path]** for a valid Json Path; for instance, **{ "type" : "JsonHandler", "iterator" : "$.epw[*]"}**.
+As it can be observed, the key **datasources** encodes an array of Data Sources, for the sake of this example only one was defined. The mandatory keys for a Data Source are:
+
+* **id** which uniquely identifies this Data Source
+* **handler** that defines the type of data handler to be used and its inputs
+* **provider** that defines the type of the data provider and its inputs. 
+
+The list of Data Providers and Data Handlers available along with the expected inputs are explained in the Tables below. Consider that in the tables some values are between brackets **[ ]**, in this cases the user must replace the whole expression (brackets included) for a valid input. For instance, the specification of the Json Handler **{ "type" : "JsonHandler", "iterator" : "[A valid Json Path]"}** has the expression **[A valid Json Path]**, to instantiate the specification a user should replace  **[A valid Json Path]** for a valid Json Path; for instance, **{ "type" : "JsonHandler", "iterator" : "$.epw[*]"}**.
 
 
 | DataHandler |               Description               |                         Specification                         |
