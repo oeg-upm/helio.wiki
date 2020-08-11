@@ -41,12 +41,12 @@ The list of Data Providers and Data Handlers available along with the expected i
 
 | DataHandler |               Description               |                         Specification                         |
 |:-----------:|:---------------------------------------:|:-------------------------------------------------------------:|
-| JsonHandler | Allows interacting  with Json documents | { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
+| JsonHandler | Allows interacting with Json documents | { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
 
 | DataProvider |               Description               |                         Specification                         |
 |:------------:|:---------------------------------------:|:-------------------------------------------------------------:|
 | FileProvider | Retrieves data from a local file        | { "type" : "FileProvider", "file" : "[A valid file path]"}    |
-
+| URLProvider  | Retrieves data from a URL using http, <br>https, ftp, or the file protocol | { "type" : "URLProvider", "url" : "[A valid url]"} |
 
 
 ### Defining Resource Rules
