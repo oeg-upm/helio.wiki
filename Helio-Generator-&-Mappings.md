@@ -1,0 +1,1 @@
+Helio generator is able to produce RDF from a set of heterogeneous data sources relying its own mappings. 
