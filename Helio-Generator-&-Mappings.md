@@ -11,11 +11,15 @@ java -jar helio.jar --mappings=./mapps
 The previous command executes Helio using the mappings under the folder *./mapps*. The arguments that can be used are the following:
 
 * **--mappings=** (mandatory): specifies the directory where the mappings file are located (bear in mind that Helio will put together all the mappings files creating a single one in memory)
-* **--cache** (optional): specifies the type of cache that Helio will use. By default Helio will create a RDF4J repository nevertheless other can be used, check the [RDF4J documentation](https://rdf4j.org/documentation/programming/repository/) for more information of the inputs required to setup other repositories; currently, Helio supports the HTTPRepository, SPARQLRepository, ElasticsearchStore. In order to use an alternative cache that the default configure pick one of the cache configuration files, fill the necessary information and specify the directory of this file as input. For instance, for using the SPARQLRepository the file [parql-repository.json](https://github.com/oeg-upm/Helio/blob/master/repository-configurations/sparql-repository.json) must be filled, and then, provided to Helio as argument *--cache=./parql-repository.json*.
+* **--cache** (optional): specifies the type of cache that Helio will use. By default Helio will create a RDF4J repository nevertheless other can be used, check the [RDF4J documentation](https://rdf4j.org/documentation/programming/repository/) for more information. Currently, Helio supports the HTTPRepository, SPARQLRepository, ElasticsearchStore. In order to use an alternative cache that the default one, [pick one of the cache configuration files](https://github.com/oeg-upm/Helio/blob/master/repository-configurations/), fill the necessary information and specify the directory of this file as input. For instance, for using the SPARQLRepository the file [parql-repository.json](https://github.com/oeg-upm/Helio/blob/master/repository-configurations/sparql-repository.json) must be filled, and then, provided to Helio as *--cache=./parql-repository.json*.
 * **--write=** (optional): specifies a file in which the generated RDF will be written. This option can be used with the *--cache* flag.
 * **--plugins** (optional): specifies a folder in which Helio plugins are located, so they can be used by Helio.
 * **--h** prints this information
 
+The result of the previous command either create a dump file (using the *--write*) or inject the generated RDF data into the selected cache (using the **--cache**). Notice that the Helio command does not finish after is executed, the reason are the asynchronous Data Sources that will be updated when required, and therefore, keep the process live.
+
+#### Compatibility with other languages
+Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also RML and Wot-Mappings. As a result, any of those mappings can be provided to Helio.
 
  ## Helio Mappings
 
@@ -113,5 +117,4 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 ##  Helio as dependency
 The mappings passed as Json documents to set up the Helio generator can be also instantiated at code level
 
-
-### Compatibility with other languages
+## Helio plugins
