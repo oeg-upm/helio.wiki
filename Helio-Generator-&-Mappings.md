@@ -3,7 +3,19 @@ Helio generator is able to produce RDF from a set of heterogeneous data sources 
 Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software.
  
  ## Getting started with Helio
- Download the latest Helio Generator Jar
+ 
+Download the latest Helio Generator Jar, afterwards run the helio command:
+````
+java -jar helio.jar --mappings=./mapps
+````
+The previous command executes Helio using the mappings under the folder *./mapps*. The arguments that can be used are the following:
+
+* **--mappings=** (mandatory): specifies the directory where the mappings file are located (bear in mind that Helio will put together all the mappings files creating a single one in memory)
+* **--cache** (optional): specifies the type of cache that Helio will use. By default Helio will create a RDF4J repository nevertheless other can be used, check the [RDF4J documentation](https://rdf4j.org/documentation/programming/repository/) for more information of the inputs required to setup other repositories; currently, Helio supports the HTTPRepository, SPARQLRepository, ElasticsearchStore. In order to use an alternative cache that the default configure pick one of the cache configuration files, fill the necessary information and specify the directory of this file as input. For instance, for using the SPARQLRepository the file []() must be filled, and then, provided to Helio as argument *--cache=./X*.
+* **--write=** (optional): specifies a file in which the generated RDF will be written. This option can be used with the *--cache* flag.
+* **--plugins** (optional): specifies a folder in which Helio plugins are located, so they can be used by Helio.
+* **--h** prints this information
+
 
  ## Helio Mappings
 
@@ -15,7 +27,7 @@ Mappings in Helio are built upon 3 concepts:
 
 * Linking Rules: define fuzzy rules to link the resources within the RDF data generated 
 
-Each of these concepts can be defined in the same Json document encoding the mapping, or each can be defined in different files and Helio will read the different files and put them toghether.
+Each of these concepts can be defined in the same Json document encoding the mapping, or each can be defined in different files and Helio will read the different files and put them together.
 
 ### Defining a Data Source
 Helio expects a Data Source to be submitted as a JSON document. Let's use the following Data Source example to illustrate how to define a Data Source:
@@ -24,6 +36,7 @@ Helio expects a Data Source to be submitted as a JSON document. Let's use the fo
     "datasources": [
         {
             "id": "EPW Values datasource",
+            "refresh" : 60000,
             "handler": { "type": "JsonHandler", "iterator" : "$.epw[*]" },
             "provider": { "type": "FileProvider", "file" : "./data/ESP_CE_Ceuta.603200_TMYx.json" }
         }
@@ -33,6 +46,7 @@ Helio expects a Data Source to be submitted as a JSON document. Let's use the fo
 As it can be observed, the key **datasources** encodes an array of Data Sources, for the sake of this example only one was defined. The mandatory keys for a Data Source are:
 
 * **id** uniquely identifies this Data Source
+* **refresh** (optional) if this key is specified, configures the Data Source as asynchronous and its data will be translated each milliseconds specified (in the example above each 60000 milliseconds). If this key is not present, the Data Source is configured as synchronous and will generate the RDF anytime a synchronous data update is required.
 * **handler** that defines the type of data handler to be used and its inputs
 * **provider** that defines the type of the data provider and its inputs. 
 
