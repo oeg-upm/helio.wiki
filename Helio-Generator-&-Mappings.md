@@ -11,7 +11,7 @@ java -jar helio.jar --mappings=./mapps
 The previous command executes Helio using the mappings under the folder *./mapps*. The arguments that can be used are the following:
 
 * **--mappings=** (mandatory): specifies the directory where the mappings file are located (bear in mind that Helio will put together all the mappings files creating a single one in memory)
-* **--cache** (optional): specifies the type of cache that Helio will use. By default Helio will create a RDF4J repository nevertheless other can be used, check the [RDF4J documentation](https://rdf4j.org/documentation/programming/repository/) for more information of the inputs required to setup other repositories; currently, Helio supports the HTTPRepository, SPARQLRepository, ElasticsearchStore. In order to use an alternative cache that the default configure pick one of the cache configuration files, fill the necessary information and specify the directory of this file as input. For instance, for using the SPARQLRepository the file []() must be filled, and then, provided to Helio as argument *--cache=./X*.
+* **--cache** (optional): specifies the type of cache that Helio will use. By default Helio will create a RDF4J repository nevertheless other can be used, check the [RDF4J documentation](https://rdf4j.org/documentation/programming/repository/) for more information of the inputs required to setup other repositories; currently, Helio supports the HTTPRepository, SPARQLRepository, ElasticsearchStore. In order to use an alternative cache that the default configure pick one of the cache configuration files, fill the necessary information and specify the directory of this file as input. For instance, for using the SPARQLRepository the file [parql-repository.json](https://github.com/oeg-upm/Helio/blob/master/repository-configurations/sparql-repository.json) must be filled, and then, provided to Helio as argument *--cache=./parql-repository.json*.
 * **--write=** (optional): specifies a file in which the generated RDF will be written. This option can be used with the *--cache* flag.
 * **--plugins** (optional): specifies a folder in which Helio plugins are located, so they can be used by Helio.
 * **--h** prints this information
@@ -110,7 +110,7 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 
 *TDB*
 
-##  Helio Mappings as ORM
+##  Helio as dependency
 The mappings passed as Json documents to set up the Helio generator can be also instantiated at code level
 
 
