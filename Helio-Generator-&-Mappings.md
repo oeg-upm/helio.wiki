@@ -38,6 +38,45 @@ As it can be observed, the key **datasources** encodes an array of Data Sources,
 
 
 ### Defining Resource Rules
+Helio expects a Resource Rule to be submitted as a JSON document. Let's use the following Resource Rule example to illustrate how to define a Resource Rule:
+
+````
+{
+  "resource_rules": [
+    {
+      "id": "DryBulbTemperature",
+      "datasource_ids": [
+        "EPW Values datasource"
+      ],
+      "subject": "https://bimerr.iot.linkeddata.es/def/weather#DryBulbTemperature",
+      "properties": [
+        {
+          "predicate": "https://saref.etsi.org/core/relatesToMeasurement",
+          "object": "https://bimerr.iot.linkeddata.es/weather/{$.city}/{$.Year}-{$.Month}-{$.Day}-{$.Hour}",
+          "is_literal": "False"
+        },{
+          "predicate": "https://saref.etsi.org/core/relatesToMeasurement",
+          "object": "https://bimerr.iot.linkeddata.es/weather/{$.city}/{$.Year}-{$.Month}-{$.Day}-{$.Hour}",
+          "is_literal": "true",
+          "datatype" : ""
+        }
+      ]
+    }
+  ]
+}
+````
+As it can be observed, the key **resource_rules** encodes an array of Resource Rules, for the sake of this example only one was defined. The mandatory keys for a Resource Rule are:
+* **id** which uniquely identifies this Resource Rule
+* **datasource_ids** defines an array that contains the **ids** of the Data Sources from where data will be took for been translated into RDF
+* **subject** is a evaluable expression, in which the reference to data is encoded between **{** and **}** and functions are expressed between **[** and **]**
+* **predicate** is an array of translation rules.
+
+The translation rules are Json documents that specify a predicate and object that is related to the previous specified subject. The mandatory keys for the translation rules are:
+* **predicate** and **object** are evaluable expressions, in which the reference to data is encoded between **{** and **}** and functions are expressed between **[** and **]**
+* **is_literal** is a boolean that specifies whether the triple conformed by the predicate and the object refers to a data type (literal) or an object type (relationship to another URI).
+* Optionally, **datatype** allows to define the datatype of a literal and **lang** allows to define the language in which the literal is expressed.
+ 
+*NOTE:* prefixes are not allowed in the mappings
 
 ### Defining a mapping
 
