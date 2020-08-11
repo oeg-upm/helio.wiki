@@ -117,4 +117,13 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 ##  Helio as dependency
 The mappings passed as Json documents to set up the Helio generator can be also instantiated at code level
 
+### Reading mappings
+#### Parsing mappings
+#### Mappings as ORM
+
+### Helio object
+describe the API
+### Advanced configurations
+cache, threads, etc.
+
 ## Helio plugins
