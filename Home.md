@@ -6,7 +6,7 @@ The different actions performed by Helio are divided in the following software a
 
 * [Helio generator & Helio mappings](https://github.com/oeg-upm/Helio/wiki/Helio-Generator-&-Mappings)
 * [Helio integrator](https://github.com/oeg-upm/Helio/wiki/Helio-Integrator)
-* [Helio publisher]()
+* [Helio publisher](https://github.com/oeg-upm/Helio/wiki/Helio-Publisher)
 * [Helio use cases and examples]()
 
 ## [Mappings](#mappings)
