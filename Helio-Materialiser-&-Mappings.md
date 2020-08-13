@@ -20,7 +20,7 @@ The previous command executes Helio using the mappings under the folder *./mapps
 The result of the previous command either creates a dump file (using the *--write*) or injects the generated RDF data into the selected cache (using the *--cache*). Notice that the Helio command does not finish after is executed, the reason are the asynchronous Data Sources that will be updated when required, and therefore, keep the process live. In order to specify Helio to shutdown after the generation of RDF the argument *--close* must be used.
 
 #### Compatibility with other languages
-Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also RML and Wot-Mappings. As a result, any of those mappings can be provided to Helio.
+Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also [RML](https://rml.io/specs/rml/) and [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). As a result, any of those mappings can be provided to Helio.
 
  ## Helio Mappings
 
