@@ -4,7 +4,7 @@ Helio can be used as a compiled JAR, or installed as a maven dependency in order
  
  ## Getting started with Helio
  
-Download the latest Helio Materialiser Jar, afterwards run the helio command:
+Download the latest [Helio Materialiser Jar](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser), afterwards run the helio command:
 ````
 java -jar helio.jar --mappings=./mapps
 ````
