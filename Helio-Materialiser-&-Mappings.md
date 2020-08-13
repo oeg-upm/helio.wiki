@@ -1,10 +1,10 @@
-Helio generator is able to produce RDF from a set of heterogeneous data sources relying its own mappings. Additionally, the generator is easily extendable with plugins that allow retrieving data from new sources (like blockchains, or web APIs that produce enhanced data).
+Helio materialiser is able to produce RDF from a set of heterogeneous data sources relying its own mappings. Additionally, the materialiser is easily extendable with plugins that allow retrieving data from new sources (like blockchains, or web APIs that produce enhanced data).
 
 Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software.
  
  ## Getting started with Helio
  
-Download the latest Helio Generator Jar, afterwards run the helio command:
+Download the latest Helio Materialiser Jar, afterwards run the helio command:
 ````
 java -jar helio.jar --mappings=./mapps
 ````
@@ -116,7 +116,7 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 *TDB*
 
 ##  Helio as dependency
-The mappings passed as Json documents to set up the Helio generator can be also instantiated at code level
+The mappings passed as Json documents to set up the Helio materialiser can be also instantiated at code level
 
 ### Reading mappings
 #### Parsing mappings
