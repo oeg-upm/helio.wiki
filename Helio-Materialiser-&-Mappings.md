@@ -66,7 +66,8 @@ The list of Data Providers and Data Handlers available along with the expected i
 |:------------:|:---------------------------------------:|:-------------------------------------------------------------:|
 | FileProvider | Retrieves data from a local file        | { "type" : "FileProvider", "file" : "[A valid file path]"}    |
 | URLProvider  | Retrieves data from a URL using http, <br>https, ftp, or the file protocol | { "type" : "URLProvider", "url" : "[A valid url]"} |
-
+| HttpProvider | Retrieves data through the HTTP protocol<br> using GET or POST | { "type" : "HttpProvider", "url" : "[A valid url]", "method":"[GET or POST]",<br>"headers" : [(Optional) A valid Json with http headers]} |
+| InMemoryProvider  | It can only be used when Helio is a code dependency.<br> Allows passing a stream of data as input. | It must be initialised using the constructor<br>new InMemoryProvider(PipedInputStream pipedData) |
 
 ### Defining Resource Rules
 Helio expects a Resource Rule to be submitted as a JSON document. Let's use the following Resource Rule example to illustrate how to define a Resource Rule:
