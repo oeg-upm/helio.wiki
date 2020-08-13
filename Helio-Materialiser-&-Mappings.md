@@ -82,14 +82,19 @@ Helio expects a Resource Rule to be submitted as a JSON document. Let's use the 
       "subject": "https://bimerr.iot.linkeddata.es/def/weather#DryBulbTemperature",
       "properties": [
         {
-          "predicate": "https://saref.etsi.org/core/relatesToMeasurement",
-          "object": "https://bimerr.iot.linkeddata.es/weather/{$.city}/{$.Year}-{$.Month}-{$.Day}-{$.Hour}",
-          "is_literal": "False"
+          "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "object": "http://w3id.org/saref#Measurement",
+          "is_literal": "False",
         },{
           "predicate": "https://saref.etsi.org/core/relatesToMeasurement",
-          "object": "https://bimerr.iot.linkeddata.es/weather/{$.city}/{$.Year}-{$.Month}-{$.Day}-{$.Hour}",
-          "is_literal": "true",
-          "datatype" : ""
+          "object": "{$.value}",
+          "is_literal": "True",
+          "datatype" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger" 
+        },{
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+          "object": "Measured at {$.city}, {$.Year}-{$.Month}-{$.Day} at {$.Hour}",
+          "is_literal": "True",
+          "lang" : "en"
         }
       ]
     }
