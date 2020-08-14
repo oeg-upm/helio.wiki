@@ -1,6 +1,6 @@
 Helio materialiser is able to produce RDF from a set of heterogeneous data sources relying its own mappings. Additionally, the materialiser is easily extendable with plugins that allow retrieving data from new sources (like blockchains, or web APIs that produce enhanced data).
 
-Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software.
+Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software. Check the Helio [Java Docs](https://oeg-upm.github.io/helio-framework/) for further information.
  
  ## [Getting started with Helio](#materialiser_qstart)
  
