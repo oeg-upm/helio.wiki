@@ -2,7 +2,7 @@ Helio materialiser is able to produce RDF from a set of heterogeneous data sourc
 
 Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software.
  
- ## Getting started with Helio
+ ## Getting started with Helio(#start)
  
 Download the latest [Helio Materialiser distribution Jar](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser), afterwards run the helio command:
 ````
@@ -22,7 +22,7 @@ The result of the previous command either creates a dump file (using the *--writ
 #### Compatibility with other languages
 Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also [RML](https://rml.io/specs/rml/) and [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). As a result, any of those mappings can be provided to Helio.
 
- ## Helio Mappings
+ ## Helio Mappings (#mappings)
 
 Mappings in Helio are built upon 3 concepts: 
 
@@ -129,7 +129,7 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 
 *TDB*
 
-##  Helio as dependency
+##  Helio as dependency (#dependency)
 
 Besides the compiled version of Helio, it can be also used as code dependency. For this end, the Helio materialiser library must be installed as a local maven dependency following these steps:
 * Download the mvn folder from the [Helio Materialiser distribution](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser)
