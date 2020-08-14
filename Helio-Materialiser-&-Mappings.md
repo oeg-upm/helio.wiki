@@ -75,7 +75,7 @@ The list of Data Providers and Data Handlers available along with the expected i
 | HttpProvider | Retrieves data through the HTTP protocol using GET or POST | { "type" : "HttpProvider", "url" : "[A valid url]", "method":"[GET or POST]","headers" : [(Optional) A valid Json with http headers]} |
 | InMemoryProvider  | It can only be used when Helio is a code dependency. Allows passing a stream of data as input. | It must be initialised using the constructor *new InMemoryProvider(PipedInputStream pipedData)* |
 
-**NOTICE THAT more components for Helio are available as [plugins]()**
+**NOTICE THAT more components for Helio are available as [plugins](https://github.com/oeg-upm/helio-plugins)**
 
 ### Defining Resource Rules
 Helio expects a Resource Rule to be submitted as a JSON document. Let's use the following Resource Rule example to illustrate how to define a Resource Rule:
@@ -146,7 +146,7 @@ bash mvn-install.sh
     <version>X.X.X</version>
 </dependency>
 ````
-The [Java Docs for the Helio materialiser]() are available online.
+The [Java Docs for the Helio materialiser](https://oeg-upm.github.io/helio-framework/helio/framework/materialiser/MaterialiserEngine.html) are available online.
 
 ### Reading mappings
 Helio materialiser counts with two methods to instantiate the mappings, the first is providing the mappings as files that are parsed, the second consists of creating the mappings as Java objects (ORM).
@@ -214,10 +214,10 @@ HelioMaterialiserMapping mappings = new HelioMaterialiserMapping();
 mappings.getRuleSets().add(rs);
 mappings.getDatasources().add(ds);
 `````
-Read the [Java Docs of the Mappings]() for further detailed information.
+Read the [Java Docs of the Mappings](https://oeg-upm.github.io/helio-framework/helio/framework/materialiser/mappings/package-summary.html) for further detailed information.
 
 ### Helio Materialiser object
-Once a valid *HelioMaterialiserMapping* is created correctly, a *HelioMaterialiser* can be created to manage the generation of RDF, the following operations can be performed (check the [Java Docs for further information]()):
+Once a valid *HelioMaterialiserMapping* is created correctly, a *HelioMaterialiser* can be created to manage the generation of RDF, the following operations can be performed (check the [Java Docs for further information](https://oeg-upm.github.io/helio-framework/)):
 
 `````
 HelioMaterialiser helio = new HelioMaterialiser(mapping);
