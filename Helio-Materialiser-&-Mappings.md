@@ -216,7 +216,7 @@ mappings.getDatasources().add(ds);
 `````
 Read the [Java Docs of the Mappings]() for further detailed information.
 
-### Helio object
+#### Helio Materialiser object
 Once a valid *HelioMaterialiserMapping* is created correctly, a *HelioMaterialiser* can be created to manage the generation of RDF, the following operations can be performed (check the [Java Docs for further information]()):
 
 `````
@@ -229,8 +229,13 @@ helio.queryStream("Select * { ?s ?p ?o .}", SparqlResultsFormat.CSV); // the sam
 helio.close(); // closes all the background processes like the asynchronous data sources, if not close, the Helio thread will be alive due to background tasks
 ``````
 
-### Advanced configurations
+#### Advanced configurations
 
-Finally,
+Finally, several features of Helio can be configured by modifying the following static variables
+
+| Configuration 	| Description 	| Code 	|
+|-	|-	|-	|
+| Change the Helio cache 	| Helio uses a native store to keep the RDF generated, nevertheless, other data stores can be used (like GraphDB or Virtuoso among others) 	| ```// Any RDF4J repository can be provided, https://rdf4j.org/documentation/programming/repository/ Repository repo = new SPARQLRepository("http://localhost:7200/repositories/discovery/statements"); HelioMaterialiser.HELIO_CACHE.changeRepository(repo);``` 	|
+|  	|  	|  	|
 
 ## Helio plugins
