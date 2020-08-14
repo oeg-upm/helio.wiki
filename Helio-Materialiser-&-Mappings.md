@@ -235,7 +235,8 @@ Finally, several features of Helio can be configured by modifying the following 
 
 | Configuration 	| Description 	| Code 	|
 |-	|-	|-	|
-| Change the Helio cache 	| Helio uses a native store to keep the RDF generated, nevertheless, other data stores can be used (like GraphDB or Virtuoso among others) 	| ```// Any RDF4J repository can be provided, https://rdf4j.org/documentation/programming/repository/ Repository repo = new SPARQLRepository("http://localhost:7200/repositories/discovery/statements"); HelioMaterialiser.HELIO_CACHE.changeRepository(repo);``` 	|
-|  	|  	|  	|
+| Change the Helio cache 	| Helio uses a native store to keep the RDF generated, nevertheless, other data stores can be used (like GraphDB or Virtuoso among others) 	| ``````// Any RDF4J repository can be provided, https://rdf4j.org/documentation/programming/repository/<br>Repository repo = new SPARQLRepository("http://localhost:7200/repositories/discovery/statements");<br>HelioMaterialiser.HELIO_CACHE.changeRepository(repo);``````	|
+| Change the Plugins folder 	| By default Helio looks for plugins in the directory *./plugins*, but this can be modified | `````HelioMaterialiser.PLUGINS_FOLDER = "./new-plugins-forlder"`````	|
 
 ## Helio plugins
+Helio is meant to provide easy mechanisms to extends its functionalities, for this end, a dynamic system to load plugins have been developed. Users can develop their own plugins, compile a jar, and reference the developed components in the mappings. Information of how develop the plugins and use them is detailed in the [plugins repository](https://github.com/oeg-upm/helio-plugins)
