@@ -4,7 +4,7 @@ Helio can be used as a compiled JAR, or installed as a maven dependency in order
  
  ## Getting started with Helio
  
-Download the latest [Helio Materialiser Jar](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser), afterwards run the helio command:
+Download the latest [Helio Materialiser distribution Jar](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser), afterwards run the helio command:
 ````
 java -jar materialiser-X.X.X.jar --mappings=./mapps
 ````
@@ -75,7 +75,7 @@ The list of Data Providers and Data Handlers available along with the expected i
 | HttpProvider | Retrieves data through the HTTP protocol using GET or POST | { "type" : "HttpProvider", "url" : "[A valid url]", "method":"[GET or POST]","headers" : [(Optional) A valid Json with http headers]} |
 | InMemoryProvider  | It can only be used when Helio is a code dependency. Allows passing a stream of data as input. | It must be initialised using the constructor *new InMemoryProvider(PipedInputStream pipedData)* |
 
-*NOTICE THAT more components for Helio are available as [plugins]()*
+**NOTICE THAT more components for Helio are available as [plugins]()**
 
 ### Defining Resource Rules
 Helio expects a Resource Rule to be submitted as a JSON document. Let's use the following Resource Rule example to illustrate how to define a Resource Rule:
@@ -130,9 +130,32 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 *TDB*
 
 ##  Helio as dependency
-The mappings passed as Json documents to set up the Helio materialiser can be also instantiated at code level
+
+Besides the compiled version of Helio, it can be also used as code dependency. For this end, the Helio materialiser library must be installed as a local maven dependency following these steps:
+* Download the mvn folder from the [Helio Materialiser distribution](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser)
+* Run the script *mvn-install* as follows:
+`````
+bash mvn-install.sh
+`````
+* Add the following dependencies in the pom of the project, replace the X.X.X with the correct Helio versions.
+````
+<!-- Helio framework -->
+<dependency>
+    <groupId>upm.oeg.helio</groupId>
+    <artifactId>framework</artifactId>
+    <version>X.X.X</version>
+</dependency>
+<!-- Helio materialiser -->
+<dependency>
+    <groupId>upm.oeg.helio</groupId>
+    <artifactId>materialiser</artifactId>
+    <version>X.X.X</version>
+</dependency>
+````
 
 ### Reading mappings
+
+
 #### Parsing mappings
 #### Mappings as ORM
 
