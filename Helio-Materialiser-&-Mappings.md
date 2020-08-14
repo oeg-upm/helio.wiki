@@ -60,11 +60,11 @@ The list of Data Providers and Data Handlers available along with the expected i
 
 | DataHandler |               Description               |                         Specification                         |
 |:-----------:|:---------------------------------------:|:-------------------------------------------------------------:|
-| JsonHandler | Allows interacting with Json documents | { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
+| JsonHandler | Allows interacting with Json documents using Json Paths| { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
 | CsvHandler  | Allows interacting with CSV documents. Columns can be accessed using their name or their position | { "type" : "CsvHandler", "separator" : "[A valid column separator]", "delimitator" : "[(Optional) a valid text separator]", "has_headers" : "[(Optional) by default is true, it must be set to false if CSV does not have the column names in the first row]"} |
-| XmlHandler  | Allows interacting with Xml documents | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
-| RegexHandler | Allows interacting with unstructured documents | { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
-| HtmlHandler | Allows interacting with Html documents | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
+| XmlHandler  | Allows interacting with Xml documents using XPaths | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
+| RegexHandler | Allows interacting with unstructured documents using regular expressions| { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
+| HtmlHandler | Allows interacting with Html documents using the expressions supported by [JSoup expression](https://jsoup.org/) | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
 | RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "iterator" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
 
 
