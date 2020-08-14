@@ -61,6 +61,12 @@ The list of Data Providers and Data Handlers available along with the expected i
 | DataHandler |               Description               |                         Specification                         |
 |:-----------:|:---------------------------------------:|:-------------------------------------------------------------:|
 | JsonHandler | Allows interacting with Json documents | { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
+| CsvHandler  | Allows interacting with CSV documents. Columns can be accessed using their name or their position | { "type" : "CsvHandler", "separator" : "[A valid column separator]", "delimitator" : "[(Optional) a valid text separator]", "has_headers" : "[(Optional) by default is true, it must be set to false if CSV does not have the column names in the first row]"} |
+| XmlHandler  | Allows interacting with Xml documents | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
+| RegexHandler | Allows interacting with unstructured documents | { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
+| HtmlHandler | Allows interacting with Html documents | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
+| RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "iterator" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
+
 
 | DataProvider |               Description               |                         Specification                         |
 |:------------:|:---------------------------------------:|:-------------------------------------------------------------:|
@@ -68,6 +74,8 @@ The list of Data Providers and Data Handlers available along with the expected i
 | URLProvider  | Retrieves data from a URL using http, https, ftp, or the file protocol | { "type" : "URLProvider", "url" : "[A valid url]"} |
 | HttpProvider | Retrieves data through the HTTP protocol using GET or POST | { "type" : "HttpProvider", "url" : "[A valid url]", "method":"[GET or POST]","headers" : [(Optional) A valid Json with http headers]} |
 | InMemoryProvider  | It can only be used when Helio is a code dependency. Allows passing a stream of data as input. | It must be initialised using the constructor *new InMemoryProvider(PipedInputStream pipedData)* |
+
+*NOTICE THAT more components for Helio are available as [plugins]()*
 
 ### Defining Resource Rules
 Helio expects a Resource Rule to be submitted as a JSON document. Let's use the following Resource Rule example to illustrate how to define a Resource Rule:
