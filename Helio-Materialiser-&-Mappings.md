@@ -2,7 +2,7 @@ Helio materialiser is able to produce RDF from a set of heterogeneous data sourc
 
 Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software.
  
- ## Getting started with Helio(#start)
+ ## [Getting started with Helio](#materialiser_qstart)
  
 Download the latest [Helio Materialiser distribution Jar](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser), afterwards run the helio command:
 ````
@@ -129,7 +129,7 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 
 *TDB*
 
-##  Helio as dependency (#dependency)
+##  [Helio as dependency](#mvn_dependency)
 
 Besides the compiled version of Helio, it can be also used as code dependency. For this end, the Helio materialiser library must be installed as a local maven dependency following these steps:
 * Download the mvn folder from the [Helio Materialiser distribution](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser)
@@ -216,7 +216,7 @@ mappings.getDatasources().add(ds);
 `````
 Read the [Java Docs of the Mappings]() for further detailed information.
 
-#### Helio Materialiser object
+### Helio Materialiser object
 Once a valid *HelioMaterialiserMapping* is created correctly, a *HelioMaterialiser* can be created to manage the generation of RDF, the following operations can be performed (check the [Java Docs for further information]()):
 
 `````
@@ -229,7 +229,7 @@ helio.queryStream("Select * { ?s ?p ?o .}", SparqlResultsFormat.CSV); // the sam
 helio.close(); // closes all the background processes like the asynchronous data sources, if not close, the Helio thread will be alive due to background tasks
 ``````
 
-#### Advanced configurations
+### Advanced configurations
 
 Finally, several features of Helio can be configured by modifying the following static variables
 
@@ -238,5 +238,5 @@ Finally, several features of Helio can be configured by modifying the following 
 | Change the Helio cache 	| Helio uses a native store to keep the RDF generated, nevertheless, other data stores can be used (like GraphDB or Virtuoso among others) 	| ``````// Any RDF4J repository can be provided, https://rdf4j.org/documentation/programming/repository/<br>Repository repo = new SPARQLRepository("http://localhost:7200/repositories/discovery/statements");<br>HelioMaterialiser.HELIO_CACHE.changeRepository(repo);``````	|
 | Change the Plugins folder 	| By default Helio looks for plugins in the directory *./plugins*, but this can be modified | `````HelioMaterialiser.PLUGINS_FOLDER = "./new-plugins-forlder"`````	|
 
-## Helio plugins
+## [Helio plugins](#plugins)
 Helio is meant to provide easy mechanisms to extends its functionalities, for this end, a dynamic system to load plugins have been developed. Users can develop their own plugins, compile a jar, and reference the developed components in the mappings. Information of how develop the plugins and use them is detailed in the [plugins repository](https://github.com/oeg-upm/helio-plugins)
