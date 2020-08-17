@@ -22,7 +22,7 @@ The result of the previous command either creates a dump file (using the *--writ
 #### Compatibility with other languages
 Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also [RML](https://rml.io/specs/rml/) and [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). As a result, any of those mappings can be provided to Helio.
 
- ## Helio Mappings (#mappings)
+ ## [Helio Mappings](#mappings)
 
 Mappings in Helio are built upon 3 concepts: 
 
