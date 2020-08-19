@@ -3,7 +3,7 @@
     * [Quick Start](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings#getting-started-with-helio)
     * [Helio Mappings](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings#helio-mappings)
     * [Helio as Maven dependency](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings#helio-as-dependency)
-    * [Helio Plugins](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings#plugins)
+    * [Helio Plugins](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings#helio-plugins)
     * [Java Docs](https://oeg-upm.github.io/helio-framework/)
 * [Helio Orchestrator](https://github.com/oeg-upm/Helio/wiki/Helio-Orchestrator)
 * [Use Cases](https://github.com/oeg-upm/Helio/wiki#use-cases)
