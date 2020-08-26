@@ -65,7 +65,7 @@ The list of Data Providers and Data Handlers available along with the expected i
 | XmlHandler  | Allows interacting with Xml documents using XPaths | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
 | RegexHandler | Allows interacting with unstructured documents using regular expressions| { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
 | HtmlHandler | Allows interacting with Html documents using the expressions supported by [JSoup expression](https://jsoup.org/) | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
-| RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "iterator" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
+| RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "mime" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
 
 
 | DataProvider |               Description               |                         Specification                         |
