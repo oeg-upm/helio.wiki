@@ -5,7 +5,6 @@ Helio is a framework that allows publishing RDF data as a Linked Data service, i
 The different actions performed by Helio are divided in the following software artefacts:
 
 * [Helio Materialiser & Mappings](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings) 
-* [Helio Orchestrator](https://github.com/oeg-upm/Helio/wiki/Helio-Orchestrator)
 * [Helio Publisher](https://github.com/oeg-upm/Helio/wiki/Helio-Publisher)
 * [Helio use cases and examples]()
 
