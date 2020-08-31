@@ -127,7 +127,100 @@ Notice that the **subject**, **predicate**, and **object** are evaluable express
 
 ### Defining Linking Rules
 
-*TDB*
+Once one or more Resource Rules are defined, Helio accepts Linking Rules a JSON document to link two or more subjects generated from the same, or different, Resource Rules. Let's use the following mapping example to illustrate how to define a Linking Rules:
+````
+{
+    "datasources": [
+        {
+            "id": "Linking test 1",
+            "handler": { "type": "JsonHandler", "iterator" : "$[*]" },
+            "provider": { "type": "FileProvider", "file" : "./data-1.json"}
+        },{
+            "id": "Linking test 2",
+            "handler": { "type": "JsonHandler", "iterator" : "$[*]" },
+            "provider": { "type": "FileProvider", "file" : "./data-2.json"}
+        }
+    ],
+    "resource_rules": [
+        {
+            "id" : "Test Linking 1",
+            "datasource_ids" : ["Linking test 1"],
+            "subject" : "https://example.test.es/{$.key}",
+            "properties" : [
+                {
+                    "predicate" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", 
+                    "object" : "https://example.test.org/Test",
+                    "is_literal" : "False" 
+                },{
+                    "predicate" : "http://www.example.org/ontology#key", 
+                    "object" : "{$.key}",
+                    "is_literal" : "True" 
+                },{
+                    "predicate" : "http://www.example.org/ontology#number", 
+                    "object" : "{$.number}",
+                    "is_literal" : "True",
+                    "datatype" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger" 
+                },{
+                    "predicate" : "http://www.example.org/ontology#text", 
+                    "object" : "{$.text}",
+                    "is_literal" : "True",
+                    "lang" : "en" 
+                }
+            ]
+        },{
+            "id" : "Test Linking 2",
+            "datasource_ids" : ["Linking test 2"],
+            "subject" : "https://linking.test.es/{$.name}",
+            "properties" : [
+                {
+                    "predicate" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", 
+                    "object" : "https://www.linking.org/ontology#Country",
+                    "is_literal" : "False" 
+                },{
+                    "predicate" : "http://www.linking.org/ontology#countryName", 
+                    "object" : "{$.name}",
+                    "is_literal" : "True",
+                    "lang" : "en" 
+                }
+            ]
+        }
+    ],
+    "link_rules" : [
+        {
+            "condition" : "S({$.name}) = T({$.text})",
+            "source" : "Test Linking 2",
+            "target" : "Test Linking 1",
+            "predicate" : "http://www.w3.org/2002/07/owl#sameAs"
+        }
+    ]
+
+}
+
+````
+As it can be observed the Linking Rule has 4 mandatory keys: 
+* **predicate** contains the URI that will link the subjects that fulfil the linking condition
+* **source** and **target** contain the id of a Resource Rule respectively (in this case Test Linking 1 and Test Linking 2) 
+* **condition** defines an evaluable condition that must be meet in order to link the subjects from the source and target. Notice that in the condition, the data values coming from the *source* must be enclosed in the function *S()*, e.g., *S({$.name})*. Similarly, for the data values coming from the target the function *T()* should be used. 
+* **inverse** contains the URI that will link the subjects that fulfil the linking condition in the opposite direction of **predicate**
+
+The condition can use any function from the [H2 list](http://www.h2database.com/html/functions.html), or from the Helio implementations of [string similarities](https://oeg-upm.github.io/helio-framework/helio/materialiser/evaluator/StringSimilarityFunctions.html) or the [string transformations](https://oeg-upm.github.io/helio-framework/helio/materialiser/evaluator/TransformFunctions.html). The previous example using a fuzzy similarity function and the inverse predicate is the following:
+````
+{
+    "link_rules" : [
+        {
+            "condition" : "cosine(S({$.name}), T({$.text}))>0.7",
+            "source" : "Test Linking 2",
+            "target" : "Test Linking 1",
+            "predicate" : "http://ex.org/ontology#linkedTo",
+            "predicate" : "http://ex.org/ontology#linkedBy"
+        }
+    ]
+
+}
+````
+That potentially, would generate the triples *\<sub1\> \<http://ex.org/ontology#linkedTo\> \<sub2\>* and *\<sub2\> \<http://ex.org/ontology#linkedBy\> \<sub1\>*.
+ 
+
 
 ##  [Helio as dependency](#mvn_dependency)
 
