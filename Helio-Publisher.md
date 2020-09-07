@@ -1,6 +1,6 @@
 Helio publisher enables a Linked Data service providing a Web layer for interacting with the Helio integrator API. In other words, the publisher provides a REST API, and a set of HTML views, for reading the RDF of a resource, the whole RDF produced underneath, and enables a SPARQL endpoint. Additionally, although Helio already provides the HTML views, a user can manage the existing views and define new views. The views created by the user can have RDF embedded, and thus, publish RDFa documents.
 
-# Publishing RDF
+# [Publishing RDF](#publishing-rdf)
 
 Download the latest [Helio Publisher](https://github.com/oeg-upm/helio/releases), the jar supports any of the following arguments:
 
