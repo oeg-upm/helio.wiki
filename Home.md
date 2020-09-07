@@ -13,4 +13,7 @@ The Helio documentation is structured as follows:
     * [Helio Plugins](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-developers#helio-plugins)
     * [Java Docs](https://oeg-upm.github.io/helio-framework/)
 * [Helio publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher)
-* Helio use cases and examples (**coming soon**)
+    * [Publishing RDF](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-rdf)
+    * [Custom pages](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#custom-pages-documentation-coming-soon) **(documentation coming soon)**
+    * [Publishing distributed data](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-distributed-data-documentation-coming-soon) **(documentation coming soon)**
+* [Use cases and examples (coming soon)](#) **(documentation coming soon)**
