@@ -12,7 +12,7 @@ In order to use Helio as a dependency, first download the [Helio Maven dependenc
     <version>X.X.X</version>
 </dependency>
 ````
-** Notice that the X.X.X must be replaced with the correct version of Helio which is the one in the name of the downloaded jar**.
+**Notice that the X.X.X must be replaced with the correct version of Helio which is the one in the name of the downloaded jar**.
 
 ### Reading mappings
 Helio materialiser counts with two methods to instantiate the mappings, the first is providing the mappings as files that are parsed, whereas, the second consists of creating the mappings as Java objects (ORM).
