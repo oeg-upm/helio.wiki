@@ -18,7 +18,7 @@ The previous command will start a web service on the port 8080, that will publis
 
 **Compatibility with other languages:** Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its [own mappings](), [RML](https://rml.io/specs/rml/), and [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). As a result, any of those mappings can be provided to Helio.
 
-# Linked Data Service
+# [Linked Data Service](#linked-data-service)
 
 Once the publisher is running, the RDF data of Helio can be consumed at three levels sparql endpoint, dataset, and resource. HTTP or HTTPs requests are supported, although HTTPs is not implemented by Helio and should be implemented with a proxy that bridges the HTTPs requests for Helio.
 
@@ -47,6 +47,9 @@ Then, when a request http://astrea.helio.linkeddata.es/11370606242 is received b
 
 **Notice that Helio publisher the resources that have the same domain in their URIs of the one where Helio is running. In other words, in the previous example only resources allocated in the domain astrea.helio.linkeddata.es will be published**
 
-# Custom pages (documentation coming soon)
+# [Custom pages (documentation coming soon)](#)
 
-# Publishing distributed data (documentation coming soon)
+Although Helio offers a set of already built-in HTML views a user can define a custom page, and configure Helio to use that HTML for publishing the existing resources. Alternatively, a custom page can be used to publish a *view* of the existing data.
+
+
+# [Publishing distributed data (documentation coming soon)](#)
