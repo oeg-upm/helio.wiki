@@ -10,7 +10,7 @@
     * [Java Docs](https://oeg-upm.github.io/helio-framework/)
 * [Helio publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher)
     * [Publishing RDF](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-rdf)
-    * [Custom Pages](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#custom-pages-documentation-coming-soon)
-    
+    * [Custom pages](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#custom-pages-documentation-coming-soon)
+    * [Publishing distributed data](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-distributed-data-documentation-coming-soon)
 * [Use cases and examples (coming soon)](#)
     
