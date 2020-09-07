@@ -227,7 +227,6 @@ All the fields in the file are optional, and thus a partial version of the previ
  * **threads** defines the number of threads used by Helio when generating the RDF. There are three kind of threads: threads for injecting the generated RDF into the memory of Helio, threads splitting data that defines the number of data chunks handled in parallel by Helio, and the linking threads that Helio uses to apply the linking rules.
  * **repository** allows to define the internal repository used by Helio. The repository requires to be provided with the name of a valid implementation of the [MaterialiserCache](https://oeg-upm.github.io/helio-framework/), check the [list of available ones](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users/_edit#helio-components) to know more about the available ones and what they need to be configured. In this example the type provided is *RDF4JMemoryCache*, and is been configured with an [RDF4J Repository Template](https://rdf4j.org/documentation/tools/repository-configuration/) allocated in *./repositories-conf/sparql-repository.ttl*.
 
- ##[Helio Publisher](#helio-publisher
 
  ## [Helio Components](#mappings-components)
 
