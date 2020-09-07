@@ -55,26 +55,6 @@ As it can be observed, the key **datasources** encodes an array of Data Sources,
 
 The list of Data Providers and Data Handlers available along with the expected inputs are explained in the Tables below. Consider that in the tables some values are between brackets *[ ]*, in this cases the user must replace the whole expression (brackets included) for a valid input. For instance, the specification of the Json Handler *{ "type" : "JsonHandler", "iterator" : "[A valid Json Path]"}* has the expression *[A valid Json Path]*, to instantiate the specification a user should replace  *[A valid Json Path]* for a valid Json Path; for instance, *{ "type" : "JsonHandler", "iterator" : "$.epw[\*]"}*.
 
-
-| DataHandler |               Description               |                         Specification                         |
-|:-----------:|:---------------------------------------:|:-------------------------------------------------------------:|
-| JsonHandler | Allows interacting with Json documents using Json Paths| { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
-| CsvHandler  | Allows interacting with CSV documents. Columns can be accessed using their name or their position | { "type" : "CsvHandler", "separator" : "[A valid column separator]", "delimitator" : "[(Optional) a valid text separator]", "has_headers" : "[(Optional) by default is true, it must be set to false if CSV does not have the column names in the first row]"} |
-| XmlHandler  | Allows interacting with Xml documents using XPaths | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
-| RegexHandler | Allows interacting with unstructured documents using regular expressions| { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
-| HtmlHandler | Allows interacting with Html documents using the expressions supported by [JSoup expression](https://jsoup.org/) | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
-| RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "mime" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
-
-
-| DataProvider |               Description               |                         Specification                         |
-|:------------:|:---------------------------------------:|:-------------------------------------------------------------:|
-| FileProvider | Retrieves data from a local file        | { "type" : "FileProvider", "file" : "[A valid file path]"}    |
-| URLProvider  | Retrieves data from a URL using http, https, ftp, or the file protocol | { "type" : "URLProvider", "url" : "[A valid url]"} |
-| HttpProvider | Retrieves data through the HTTP protocol using GET or POST | { "type" : "HttpProvider", "url" : "[A valid url]", "method":"[GET or POST]","headers" : [(Optional) A valid Json with http headers]} |
-| InMemoryProvider  | It can only be used when Helio is a code dependency. Allows passing a stream of data as input. | It must be initialised using the constructor *new InMemoryProvider(PipedInputStream pipedData)* |
-
-**NOTICE THAT more components for Helio are available as [plugins](https://github.com/oeg-upm/helio-plugins)**
-
 ### Defining Resource Rules
 Helio expects a Resource Rule to be submitted as a JSON document. Let's use the following Resource Rule example to illustrate how to define a Resource Rule:
 
@@ -218,6 +198,34 @@ The condition can use any function from the [H2 list](http://www.h2database.com/
 ````
 That potentially, would generate the triples *\<sub1\> \<http://ex.org/ontology#linkedTo\> \<sub2\>* and *\<sub2\> \<http://ex.org/ontology#linkedBy\> \<sub1\>*.
  
+ ## [Mappings Components](#mappings-components)
+
+ ### [Data Providers](#data-providers)
+
+| DataProvider |               Description               |                         Specification                         |
+|:------------:|:---------------------------------------:|:-------------------------------------------------------------:|
+| FileProvider | Retrieves data from a local file        | { "type" : "FileProvider", "file" : "[A valid file path]"}    |
+| URLProvider  | Retrieves data from a URL using http, https, ftp, or the file protocol | { "type" : "URLProvider", "url" : "[A valid url]"} |
+| HttpProvider | Retrieves data through the HTTP protocol using GET or POST | { "type" : "HttpProvider", "url" : "[A valid url]", "method":"[GET or POST]","headers" : [(Optional) A valid Json with http headers]} |
+| InMemoryProvider  | It can only be used when Helio is a code dependency. Allows passing a stream of data as input. | It must be initialised using the constructor *new InMemoryProvider(PipedInputStream pipedData)* |
+
+ ### [Data Handlers](#data-handlers)
+
+| DataHandler |               Description               |                         Specification                         |
+|:-----------:|:---------------------------------------:|:-------------------------------------------------------------:|
+| JsonHandler | Allows interacting with Json documents using Json Paths| { "type" : "JsonHandler", "iterator" : "[A valid Json Path]"} |
+| CsvHandler  | Allows interacting with CSV documents. Columns can be accessed using their name or their position | { "type" : "CsvHandler", "separator" : "[A valid column separator]", "delimitator" : "[(Optional) a valid text separator]", "has_headers" : "[(Optional) by default is true, it must be set to false if CSV does not have the column names in the first row]"} |
+| XmlHandler  | Allows interacting with Xml documents using XPaths | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
+| RegexHandler | Allows interacting with unstructured documents using regular expressions| { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
+| HtmlHandler | Allows interacting with Html documents using the expressions supported by [JSoup expression](https://jsoup.org/) | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
+| RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "mime" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
+
+### [Functions](#functions)
+The following functions can be invoked in the mappings, either as cleaning functions during the Resource Rules or in the Linking Rules:
+
+* [H2 list](http://www.h2database.com/html/functions.html),
+* Helio implementation of [string similarities](https://oeg-upm.github.io/helio-framework/helio/materialiser/evaluator/StringSimilarityFunctions.html)
+* Helio implementation of [string transformations](https://oeg-upm.github.io/helio-framework/helio/materialiser/evaluator/TransformFunctions.html)
 
 
 ##  [Helio as dependency](#mvn_dependency)
