@@ -198,7 +198,38 @@ The condition can use any function from the [H2 list](http://www.h2database.com/
 ````
 That potentially, would generate the triples *\<sub1\> \<http://ex.org/ontology#linkedTo\> \<sub2\>* and *\<sub2\> \<http://ex.org/ontology#linkedBy\> \<sub1\>*.
  
- ## [Mappings Components](#mappings-components)
+## [Advanced Configuration](#advanced-configuration)
+
+Using the argument *--config=* Helio can be provided with a file containing parameters to configure advanced features of Helio. The file that can be passed as argument is the following:
+
+````
+{
+	"base_uri" : "http://helio.linkeddata.es/",
+	"plugins" : { 
+		"folder" : "./plugins"
+	},	
+	"threads"  : {
+		"injecting_data" : 100,
+		"splitting_data" : 100,
+		"linking_data" : 100
+	},
+        "repository" : {
+			"type" : "RDF4JMemoryCache",
+			"id" : "helio-storage",
+			"configuration" : "./repositories-conf/sparql-repository.ttl"
+	},
+}
+````
+All the fields in the file are optional, and thus a partial version of the previous file can be provided as input. The functionalities related to each field are the following:
+
+ * **base_uri** defines the URI that Helio will take as *base* when generating the RDF, default is *http://helio.linkeddata.es/*, however  in some cases it can be convenient modify the base URI.
+ * **plugins** points to a directory where the Helio plugins (jar files) are allocated. The classes allocated in those plugins can be used in the mappings as data providers or data handlers. More information about the available plugins can be found in the [Helio Plugins]() section in the Helio for developers document.
+ * **threads** defines the number of threads used by Helio when generating the RDF. There are three kind of threads: threads for injecting the generated RDF into the memory of Helio, threads splitting data that defines the number of data chunks handled in parallel by Helio, and the linking threads that Helio uses to apply the linking rules.
+ * **repository** allows to define the internal repository used by Helio. The repository requires to be provided with the name of a valid implementation of the [MaterialiserCache](https://oeg-upm.github.io/helio-framework/), check the [list of available ones](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users/_edit#helio-components) to know more about the available ones and what they need to be configured. In this example the type provided is *RDF4JMemoryCache*, and is been configured with an [RDF4J Repository Template](https://rdf4j.org/documentation/tools/repository-configuration/) allocated in *./repositories-conf/sparql-repository.ttl*.
+
+ ##[Helio Publisher](#helio-publisher
+
+ ## [Helio Components](#mappings-components)
 
  ### [Data Providers](#data-providers)
 
@@ -227,6 +258,11 @@ The following functions can be invoked in the mappings, either as cleaning funct
 * Helio implementation of [string similarities](https://oeg-upm.github.io/helio-framework/helio/materialiser/evaluator/StringSimilarityFunctions.html)
 * Helio implementation of [string transformations](https://oeg-upm.github.io/helio-framework/helio/materialiser/evaluator/TransformFunctions.html)
 
+### [Repositoies](#repositories)
+
+| Repository |               Description               |                         Details                         |
+|:------------:|:---------------------------------------:|:-------------------------------------------------------------:|
+| RDF4JMemoryCache | This repository is an RDF4J repository implementation. By default stored the information in a native repository with persistence, however, it can be configured with any valid [RDF4J Repository Template](https://rdf4j.org/documentation/tools/repository-configuration/) by pointing such file under the **configuration** key. Already built templates ready-to-use are allocated in the [Helio GitHub](https://github.com/oeg-upm/helio/tree/master/resources/materialiser/repositories-configurations/RDF4JMaterialiserCache)   | { "type" : "RDF4JMemoryCache", "id" : "helio-storage", "configuration" : "./repositories-conf/sparql-repository.ttl"}    |
 
 ##  [Helio as dependency](#mvn_dependency)
 
