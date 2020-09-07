@@ -10,4 +10,4 @@
     * [Java Docs](https://oeg-upm.github.io/helio-framework/)
 * Helio publisher
 * [Use cases and examples (coming soon)](#)
-    * [KG from Blockchain](https://github.com/oeg-upm/Helio/wiki/UC:-Knowledge-Graph-from-a-Blockchain)
+    
