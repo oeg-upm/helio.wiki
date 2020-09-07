@@ -24,7 +24,7 @@ In the next section the [Helio Mappings](#mappings) will be explained, and on th
 
 Mappings in Helio are built upon 3 concepts: 
 
-* Data Source: defines from where data is coming regardless the data format (data provider), and how data must be treated depending on the format regardless where it comes (data handler). Additionally, Data Sources can be defined as synchronous, and their RDF will be generated anytime a data request is issued, or asynchronous, and their RDF will be generated with a timer. Materialisation tools like [RMLMapper](https://github.com/RMLio/RML-Mapper) can be integrated as a data provider, query translation tools (like XX) can be integrated as a data provider that always provides the same data (the query that they translate is static). Check the [plugins section](https://github.com/oeg-upm/helio-plugins) in order to create new data providers or handlers.
+* Data Source: defines from where data is coming regardless the data format (data provider), and how data must be treated depending on the format regardless where it comes (data handler). Additionally, Data Sources can be defined as synchronous, and their RDF will be generated anytime a data request is issued, or asynchronous, and their RDF will be generated with a timer. Materialisation tools like [RMLMapper](https://github.com/RMLio/RML-Mapper) can be integrated as a data provider, as well as query translation tools that always provide the same data (the query that they translate is static). Check the [plugins section](https://github.com/oeg-upm/helio/wiki/Helio-for-developers#helio-plugins) in order to create new data providers or handlers.
 
 * Resource Rules: define how data is translated from the original format into RDF
 
