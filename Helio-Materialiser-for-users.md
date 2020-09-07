@@ -13,7 +13,7 @@ In order to run Helio, the following command can be ran:
 ````
 java -jar materialiser-X.X.X.jar --mappings=./helio-mappings --write=output.ttl --close
 ````
-Notice that the Helio command does not dies after its execution, the reason are the asynchronous Data Sources that will be updated when required, and therefore, Helio keeps a set of the processes alive. In order to specify Helio to shutdown after the generation of RDF the argument *--close* must be used.
+**Notice that the X.X.X must be replaced with the correct version of Helio which is the one in the name of the downloaded jar.** Notice that the Helio command does not dies after its execution, the reason are the asynchronous Data Sources that will be updated when required, and therefore, Helio keeps a set of the processes alive. In order to specify Helio to shutdown after the generation of RDF the argument *--close* must be used.
 
 In the next section the [Helio Mappings](#mappings) will be explained, and on the one after, the advanced configuration of Helio. Bear in mind that the previous command could be executed without the *write* option, this would not generate an output file. Although this may seem useless, since Helio can use an existing triple store running Helio without the *write* option will make the generated RDF to be injected within the triple store. Have a look at the advanced configuration section in order to learn what can be done outside the regular use of Helio.
 
