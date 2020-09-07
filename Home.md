@@ -6,6 +6,7 @@ The Helio documentation is structured as follows:
 * [Helio for users:](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users)
     * [Helio Materialiser](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-materialiser)
     * [Helio Mappings](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-mappings)
+    * [Mappings Components](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#mappings-components)
     * [Helio Publisher](https://github.com/oeg-upm/Helio/wiki/Helio-Materialiser-&-Mappings) 
 * **Helio for developers:**
     * [Helio Java docs](https://oeg-upm.github.io/helio-framework/)
