@@ -12,4 +12,5 @@ The Helio documentation is structured as follows:
     * [Helio as Maven dependency](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-developers#helio-as-dependency)
     * [Helio Plugins](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-developers#helio-plugins)
     * [Java Docs](https://oeg-upm.github.io/helio-framework/)
+* [Helio publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher)
 * Helio use cases and examples (**coming soon**)
