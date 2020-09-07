@@ -1,26 +1,24 @@
-Helio materialiser is able to produce RDF from a set of heterogeneous data sources relying its own mappings. Additionally, the materialiser is easily extendable with plugins that allow retrieving data from new sources (like blockchains, or web APIs that produce enhanced data).
+Helio is able to generating (synchronously or asynchronously) and publishing RDF from a set of heterogeneous data sources relying on its own mappings, or existing mappings like [RML](https://rml.io/specs/rml/) or [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). The Helio materialiser is responsible for integrating a set of heterogeneous sources and translate their data into RDF, then, the Helio publisher is responsible for publishing the data as Link Data. The materialiser and the publisher require two main inputs in order to properly function, which are, a set of mappings (mandatory) and a configuration file (optional). Additionally, both components can be feed with plugins that extend the regular functionality of Helio, for instance, allowing to retrieve data from new sources (like blockchains, or web APIs that produce enhanced data).
 
-Helio can be used as a compiled JAR, or installed as a maven dependency in order to use Helio internally in a third-party software. Check the Helio [Java Docs](https://oeg-upm.github.io/helio-framework/) for further information.
+## [Helio Materialiser](#materialiser_qstart)
  
- ## [Getting started with Helio](#materialiser_qstart)
- 
-Download the latest [Helio Materialiser distribution Jar](https://github.com/oeg-upm/Helio/tree/master/distributions/materialiser), afterwards run the helio command:
+Download the latest [Helio Materialiser release](https://github.com/oeg-upm/helio/releases), the jar supports any of the following arguments:
+
+* **--mappings=** (mandatory): specifies the directory where the mapping files are located (bear in mind that Helio will put together all the mappings files creating a single one in memory). The mapping files must be express in any supported format, additionally, different supported formats can be used at the same time to feed Helio. Currently, three mapping languages are supported the Helio mapping, [RML](https://rml.io/specs/rml/), or [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). 
+* **--write=** (optional): specifies a file in which the generated RDF will be written, the output format will be [Turtle](https://www.w3.org/TR/turtle/).
+* **--close** (optional): specifies to Helio to shutdown the process after the data is generated, shutting down the asynchronous Data Sources and background threads.
+* **--config=** (optional): specifies a file in which advanced configuration parameters can be found. 
+
+In order to run Helio, the following command can be ran:
 ````
-java -jar materialiser-X.X.X.jar --mappings=./mapps
+java -jar materialiser-X.X.X.jar --mappings=./helio-mappings --write=output.ttl --close
 ````
-The previous command executes Helio using the mappings under the folder *./mapps*, notice that *-X.X.X* must be replaced by the current version of the jar. The arguments that can be used are the following:
+Notice that the Helio command does not dies after its execution, the reason are the asynchronous Data Sources that will be updated when required, and therefore, Helio keeps a set of the processes alive. In order to specify Helio to shutdown after the generation of RDF the argument *--close* must be used.
 
-* **--mappings=** (mandatory): specifies the directory where the mappings file are located (bear in mind that Helio will put together all the mappings files creating a single one in memory)
-* **--cache** (optional): specifies the type of cache that Helio will use. By default Helio will create a RDF4J repository nevertheless other can be used, check the [RDF4J documentation](https://rdf4j.org/documentation/programming/repository/) for more information. Currently, Helio supports the HTTPRepository, SPARQLRepository, ElasticsearchStore, and VirtuosoRepository. In order to use an alternative cache that the default one, [pick one of the cache configuration files](https://github.com/oeg-upm/Helio/blob/master/repository-configurations/), fill the necessary information and specify the directory of this file as input. For instance, for using the SPARQLRepository the file [parql-repository.json](https://github.com/oeg-upm/Helio/blob/master/repository-configurations/sparql-repository.json) must be filled, and then, provided to Helio as *--cache=./parql-repository.json*.
-* **--write=** (optional): specifies a file in which the generated RDF will be written. This option can be used with the *--cache* flag.
-* **--plugins** (optional): specifies a folder in which Helio plugins are located, so they can be used by Helio.
-* **--close** (optional): specifies to Helio to shutdown the process after the data is generated, shutting down the asynchronous Data Sources.
-* **--h** prints this information
+In the next section the [Helio Mappings](#mappings) will be explained, and on the one after, the advanced configuration of Helio. Bear in mind that the previous command could be executed without the *write* option, this would not generate an output file. Although this may seem useless, since Helio can use an existing triple store running Helio without the *write* option will make the generated RDF to be injected within the triple store. Have a look at the advanced configuration section in order to learn what can be done outside the regular use of Helio.
 
-The result of the previous command either creates a dump file (using the *--write*) or injects the generated RDF data into the selected cache (using the *--cache*). Notice that the Helio command does not finish after is executed, the reason are the asynchronous Data Sources that will be updated when required, and therefore, keep the process live. In order to specify Helio to shutdown after the generation of RDF the argument *--close* must be used.
 
-#### Compatibility with other languages
-Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also [RML](https://rml.io/specs/rml/) and [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). As a result, any of those mappings can be provided to Helio.
+**Compatibility with other languages:** Helio counts with different Mappings parsers, and extensions mechanisms to include new mappings. Currently, Helio supports its own mappings explained below and also [RML](https://rml.io/specs/rml/) and [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). As a result, any of those mappings can be provided to Helio.
 
  ## [Helio Mappings](#mappings)
 
