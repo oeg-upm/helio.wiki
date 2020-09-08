@@ -26,7 +26,7 @@ The file with the RDF data is the *rdf-file.ttl* allocated in the directory `/ma
   ],
 }
 ````
-Then, a set of rules to translate the data must be included in the mapping. However, since the data is already RDF no further rules must be defined. As a result, the mapping must be extended as follows:
+Notice that the *RDFHandler* receives as input the pair "format" : "TTL", since the file is in Turtle however if the file would use another RDF serialisation the "TTL" should be replaced for another [supported format](https://jena.apache.org/documentation/io/rdf-input.html#determining-the-rdf-syntax). Then, a set of rules to translate the data must be included in the mapping. However, since the data is already RDF no further rules must be defined. As a result, the mapping must be extended as follows:
 
 ````
 {
