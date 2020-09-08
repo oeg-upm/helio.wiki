@@ -13,5 +13,6 @@
     * [Linked Data Service](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#linked-data-service)
     * [Custom pages](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#custom-pages-documentation-coming-soon)
     * [Publishing distributed data](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-distributed-data-documentation-coming-soon)
+* [Streamlined use cases](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases)
 * [Use cases and examples (coming soon)](#)
     
