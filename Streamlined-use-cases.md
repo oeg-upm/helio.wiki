@@ -1,13 +1,13 @@
 The streamlined use cases are a set of generic uses of Helio, they aim at explaining well-known and common uses of Helio:
 
 * [Publishing linked data from one local RDF file](#)
-* [Using an existing SPARQL endpoint as](#)
+* [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
 
 ## [Publishing linked data from one local RDF file](#)
 [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can be used to publish existing RDF stored in one file. Assuming the following directory tree:
 ````
 helio 
-│─ publiser-X.X.X.jar  # The publisher jar
+│─ publisher-X.X.X.jar  # The publisher jar
 └──mappings
    │─ helio-mapping.json  # The mappings to publish
    └─ data
@@ -50,3 +50,5 @@ As it can be observed the *resource_rules* only define an empty rule set named *
 java -jar publisher-X.X.X.jar --mapping=mappings --server.port=9000
 ````
 As a result, Helio will publish the data in the port `9000`. Notice that once published the data can be queried using SPARQL, the resources in the same namespace of Helio accessed, or the whole dataset can be downloaded. Bear in mind that in this example Helio runs in the `http://localhost:9000`, therefore, the RDF resources that should be published must have that domain, for instance, `http://localhost:9000/countries/spain`. Otherwise the resources will not be published.
+
+## [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
