@@ -14,6 +14,6 @@
     * [Custom pages](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#custom-pages-documentation-coming-soon)
     * [Publishing distributed data](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-distributed-data-documentation-coming-soon)
 * [Streamlined use cases](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases)
-    * [Publishing RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-rdf-files)
+    * [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
 * [Use cases and examples (coming soon)](#)
     
