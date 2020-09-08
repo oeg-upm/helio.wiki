@@ -1,4 +1,7 @@
-The streamlined use cases is a set of generic uses of Helio
+The streamlined use cases are a set of generic uses of Helio, they aim at explaining well-known and common uses of Helio:
+
+* [Publishing linked data from one local RDF file](#)
+* [Using an existing SPARQL endpoint as](#)
 
 ## [Publishing linked data from one local RDF file](#)
 [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can be used to publish existing RDF stored in one file. Assuming the following directory tree:
@@ -10,7 +13,7 @@ helio
    └─ data
        └──rdf-file.ttl # the RDF file with the data to be published
 ````
-The file with the RDF data is the *rdf-file.ttl* allocated in the directory `/mappings/data/rdf-file.ttl`, notice that for this example the RDF data is in [Turtle](https://www.w3.org/TR/turtle/) however any RDF format could be used. In order to publish the data with such file a user must pick the proper [Helio Components](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-components) to be defined in the mapping. For this case, the suitable ones are the FileProvider (for reading the local file) and the RDFHandler (to manage the RDF data). In order to define the mapping, the first thing to do is define a suitable data source that will read the file and handle the data:
+The file with the RDF data is the *rdf-file.ttl* allocated in the directory `/mappings/data/rdf-file.ttl`, notice that for this example the RDF data is in [Turtle](https://www.w3.org/TR/turtle/) however any RDF format could be used. Bear in mind that when the jar is running will take its directory as root when looking for either the mappings, or the directory file specified in the mapping. In order to publish the data with such file a user must pick the proper [Helio Components](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-components) to be defined in the mapping. For this case, the suitable ones are the FileProvider (for reading the local file) and the RDFHandler (to manage the RDF data). In order to define the mapping, the first thing to do is define a suitable data source that will read the file and handle the data:
 
 ````
 {
