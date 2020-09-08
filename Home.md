@@ -18,4 +18,5 @@ The Helio documentation is structured as follows:
     * [Custom pages](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#custom-pages-documentation-coming-soon) **(documentation coming soon)**
     * [Publishing distributed data](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-distributed-data-documentation-coming-soon) **(documentation coming soon)**
 * [Streamlined use cases](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases)
+    * [Publishing RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-rdf-files)
 * [Use cases and examples (coming soon)](#) **(documentation coming soon)**
