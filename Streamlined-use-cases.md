@@ -49,6 +49,8 @@ As it can be observed the *resource_rules* only define an empty rule set named *
 ````
 java -jar publisher-X.X.X.jar --mapping=mappings --server.port=9000
 ````
-As a result, Helio will publish the data in the port `9000`. Notice that once published the data can be queried using SPARQL, the resources in the same namespace of Helio accessed, or the whole dataset can be downloaded. Bear in mind that in this example Helio runs in the `http://localhost:9000`, therefore, the RDF resources that should be published must have that domain, for instance, `http://localhost:9000/countries/spain`. Otherwise the resources will not be published.
+As a result, Helio will publish the data in the port `9000`. In this example the flag `--mappings=` is pointing to the mappings folder, but any other folder could have been used by just providing such folder using the flag to Helio. For instance, if the mappings was stored in the folder `./test-01/` the flag when running the jar should be `--mappings=./test-01/`.
+
+Notice that once published the data can be queried using SPARQL, the resources in the same namespace of Helio accessed, or the whole dataset can be downloaded. Bear in mind that in this example Helio runs in the `http://localhost:9000`, therefore, the RDF resources that should be published must have that domain, for instance, `http://localhost:9000/countries/spain`. Otherwise the resources will not be published.
 
 ## [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
