@@ -1,6 +1,7 @@
 The streamlined use cases are a set of generic uses of Helio, they aim at explaining well-known and common uses of Helio:
 
 * [Publishing linked data from one local RDF file](#)
+* [Publishing linked data from multiple local RDF files](#)
 * [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
 
 ## [Publishing linked data from one local RDF file](#)
@@ -53,4 +54,5 @@ As a result, Helio will publish the data in the port `9000`. In this example the
 
 Notice that once published the data can be queried using SPARQL, the resources in the same namespace of Helio accessed, or the whole dataset can be downloaded. Bear in mind that in this example Helio runs in the `http://localhost:9000`, therefore, the RDF resources that should be published must have that domain, for instance, `http://localhost:9000/countries/spain`. Otherwise the resources will not be published.
 
+## [Publishing linked data from multiple local RDF files](#)
 ## [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
