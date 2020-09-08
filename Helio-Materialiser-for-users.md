@@ -248,7 +248,7 @@ All the fields in the file are optional, and thus a partial version of the previ
 | XmlHandler  | Allows interacting with Xml documents using XPaths | { "type" : "XmlHandler", "iterator" : "[A valid XPath]"} |
 | RegexHandler | Allows interacting with unstructured documents using regular expressions| { "type" : "RegexHandler", "iterator" : "[A valid regex]"} |
 | HtmlHandler | Allows interacting with Html documents using the expressions supported by [JSoup expression](https://jsoup.org/) | { "type" : "HtmlHandler", "iterator" : "[A valid [JSoup expression](https://jsoup.org/)]"} |
-| RDFHandler  | Allows interacting with RDF documents | { "type" : "RDFHandler", "mime" : "[A valid mime type, [check RDF available ones](https://www.iana.org/assignments/media-types/media-types.xhtml) ]"} |
+| RDFHandler  | Allows interacting with RDF documents | {"type" : "RDFHandler", "format" : "[A valid format, [check the available ones](https://jena.apache.org/documentation/io/rdf-input.html#determining-the-rdf-syntax)]"} |
 
 ### [Functions](#functions)
 The following functions can be invoked in the mappings, either as cleaning functions during the Resource Rules or in the Linking Rules:
