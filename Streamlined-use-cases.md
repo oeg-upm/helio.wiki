@@ -47,7 +47,7 @@ Notice that the *RDFHandler* receives as input the pair "format" : "TTL", since 
 ````
 As it can be observed the *resource_rules* only define an empty rule set named *"RDF file rules"* that publishes the data coming from the data source *"RDF file"*. Once this mapping and the file data are allocated in the proper directory, as shown in the directory tree, the publisher can be ran. For this purpose run the following command:
 ````
-java -jar publisher-X.X.X.jar --mapping=mappings --server.port=9000
+java -jar publisher-X.X.X.jar --mappings=mappings --server.port=9000
 ````
 As a result, Helio will publish the data in the port `9000`. In this example the flag `--mappings=` is pointing to the mappings folder, but any other folder could have been used by just providing such folder using the flag to Helio. For instance, if the mappings was stored in the folder `./test-01/` the flag when running the jar should be `--mappings=./test-01/`.
 
