@@ -2,7 +2,7 @@ The streamlined use cases are a set of generic uses of Helio, they aim at explai
 
 * [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
 * [Publishing linked data from multiple local RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-multiple-local-rdf-files)
-* [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
+* [Using a triple store with a SPARQL endpoint as Helio repository](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#using-an-existing-sparql-endpoint-graphdb-as-helio-repository)
 * [Publishing linked data from an existing triple store](#)
 
 
@@ -142,5 +142,5 @@ As a result, Helio will publish the data in the port `9000`. In this example the
 
 Notice that once published the data can be queried using SPARQL, the resources in the same namespace of Helio accessed, or the whole dataset can be downloaded. Bear in mind that in this example Helio runs in the `http://localhost:9000`, therefore, the RDF resources that should be published must have that domain, for instance, `http://localhost:9000/countries/spain`. Otherwise the resources will not be published.
 
-## [Using an existing SPARQL endpoint (GraphDB) as Helio repository](#)
+## [Using a triple store with a SPARQL endpoint as Helio repository](#)
 ## [Publishing linked data from an existing triple store](#)
