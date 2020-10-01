@@ -19,4 +19,6 @@ The Helio documentation is structured as follows:
     * [Publishing distributed data](https://github.com/oeg-upm/helio/wiki/Helio-Publisher#publishing-distributed-data-documentation-coming-soon) **(documentation coming soon)**
 * [Streamlined use cases](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases)
     * [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
+    * [Publishing linked data from multiple local RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-multiple-local-rdf-files)
+    * [Using a triple store with a SPARQL endpoint as Helio repository](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#using-a-triple-store-with-a-sparql-endpoint-as-helio-repository)
 * [Use cases and examples (coming soon)](#) **(documentation coming soon)**
