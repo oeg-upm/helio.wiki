@@ -62,10 +62,10 @@ helio
 └──mappings
    │─ helio-mapping.json  # The mappings to publish
    └─ data
-	   │─ rdf-file-1.ttl # An RDF file with a piece data to be published
-	   │─ rdf-file-2.ttl # An RDF file with a piece data to be published
-	   │─ rdf-file-3.ttl # An RDF file with a piece data to be published
-	   │─ rdf-file-4.ttl # An RDF file with a piece data to be published
+       │─ rdf-file-1.ttl # An RDF file with a piece data to be published
+       │─ rdf-file-2.ttl # An RDF file with a piece data to be published
+       │─ rdf-file-3.ttl # An RDF file with a piece data to be published
+       │─ rdf-file-4.ttl # An RDF file with a piece data to be published
        └──rdf-file-5.ttl # An RDF file with a piece data to be published
 ````
 There are several files that contain pieces of RDF data, namely: *rdf-file-1.ttl*, *rdf-file-2.ttl*, *rdf-file-3.ttl*, *rdf-file-4.ttl*, *rdf-file-5.ttl*. These files are  allocated in the directory `/mappings/data/`, notice that for this example the RDF data is in [Turtle](https://www.w3.org/TR/turtle/) however any RDF format could be used. Bear in mind that when the jar is running will take its directory as root when looking for either the mappings, or the directory file specified in the mapping. In order to publish all the data of these files a user must pick the proper [Helio Components](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-components) to be defined in the mapping. For this case, the suitable ones are the FileProvider (for reading the local files) and the RDFHandler (to manage the RDF data of these files). In order to define the mapping, the first thing to do is define a suitable data source for each of file that will read such file and handle its data:
