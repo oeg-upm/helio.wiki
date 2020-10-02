@@ -4,8 +4,8 @@ The streamlined use cases are a set of generic uses of Helio, they aim at explai
 * [Publishing linked data from multiple local RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-multiple-local-rdf-files)
 * [Using a triple store with a SPARQL endpoint as Helio repository](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#using-a-triple-store-with-a-sparql-endpoint-as-helio-repository)
 * [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
-* [Materialising RDF from a set of CSV files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-set-of-csv-files-using-rml)
-* [Publishing linked data from a CSV files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-csv-files-using-rml)
+** [Materialising RDF from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-set-of-csv-files-using-rml)
+** [Publishing linked data from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-csv-files-using-rml)
 
 ## [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
 [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can be used to publish existing RDF stored in one file. Assuming the following directory tree:
@@ -263,5 +263,534 @@ java -jar publisher-X.X.X.jar --server.port=8080 --config=./config/advanced-conf
 
 Notice that the argument *mappings* was omitted since no materialisation is required. Once Helio has started it  will publish the RDF stored in the triple store, and will allow its consumption as usual, i.e., at resource, dataset, and SPARQL level. 
 
-## [Materialising RDF from a set of CSV files using RML]()
-## [Publishing linked data from a CSV files using RML]()
+
+## [Materialising RDF from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-set-of-csv-files-using-rml)
+
+[Helio Materialiser](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users) can generate an RDF file from a set of files (CSV, XML, and JSON) using its own mapping language, but also, others like [RML](https://rml.io/).  Assuming the following directory tree:
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   │─ file-1.csv
+│   │─ file-2.xml
+│   └─ file-3.json
+└──mappings
+   └─ rml-mapping.ttl  # An RML mapping for the files
+````
+Assuming the following CSV file:
+````
+id,city,bus,latitude,longitude
+6523,Brussels,25,50.901389,4.484444
+````
+Assuming the following JSON file:
+`````
+{
+  "venue":
+  [
+    { 
+      "latitude": "50.901389", 
+      "longitude": "4.484444", 
+      "location": 
+      { 
+          "continent": "EU", 
+          "country": "BE", 
+          "city": "Brussels" 
+      } 
+    }, 
+    { 
+      "latitude": "51.51334", 
+      "longitude": "-0.08901", 
+      "location": 
+      { 
+          "continent": "EU", 
+          "country": "GB", 
+          "city": "London" 
+      } 
+   }  
+  ]
+}
+`````
+Assuming the following XML file:
+`````
+<transport>
+  <bus id="25" type="SingleDecker">
+    <route>
+      <stop id="645">Airport</stop>
+      <stop id="651">Conference center</stop>
+    </route>
+    <aircondition>
+      false
+    </aircondition>
+  </bus>
+  <bus id="47" type="DoubleDecker">
+    <route>
+      <stop id="873">Central Park</stop>
+      <stop id="651">Conference center</stop>
+    </route>
+    <aircondition>
+      true
+    </aircondition>
+  </bus>
+</transport>
+`````
+Assuming the following RML mapping:
+````
+@prefix rml: <http://semweb.mmlab.be/ns/rml#>.
+@prefix ql: <http://semweb.mmlab.be/ns/ql#>.          
+@prefix rr: <http://www.w3.org/ns/r2rml#>.
+@prefix ex: <http://example.com/ns#>.
+@base <http://example.com/ns#>.
+
+
+  <#LocationMapping_CSV>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:referenceFormulation ql:CSV
+  ];
+  rr:subjectMap [
+    rr:template "http://loc.example.com/latlong/{latitude},{longitude}"
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:lat;
+    rr:objectMap [
+      rml:reference "latitude" 
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:long;
+    rr:objectMap [
+      rml:reference "longitude"
+    ]
+  ].
+
+  <#StopMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:referenceFormulation ql:XPath ;
+    rml:iterator "/transport/bus/route/stop"
+  ];
+  rr:subjectMap [ 
+    rr:template "http://trans.example.com/stop/{@id}";
+    rr:class ex:Stop 
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:stop;
+    rr:objectMap [
+      rml:reference "@id";
+      rr:datatype xsd:int 
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:stopLabel;
+    rr:objectMap  [
+      rml:reference ".";
+    ]
+  ].
+
+   <#LocationMapping_JSON>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.json" ;
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.venue[*]"
+  ];
+  rr:subjectMap [
+    rr:template "http://loc.example.com/latlong/{latitude},{longitude}"
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:lat;
+    rr:objectMap [
+      rml:reference "latitude" 
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:long;
+    rr:objectMap [
+      rml:reference "longitude"
+    ]
+  ].
+
+
+<#VenueMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.json";
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.venue[*]"
+  ];
+  rr:subjectMap 
+  [
+    rr:template "http://loc.example.com/city/{location.city}";
+    rr:class ex:City;
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:latlong;
+    rr:objectMap [
+      rr:parentTriplesMap <#LocationMapping_JSON> 
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:countryCode;
+    rr:objectMap [
+      rml:reference "location.country"
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:onContinent;
+    rr:objectMap [
+      rml:reference "location.continent"
+    ]
+  ].
+ 
+ <#TransportMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:referenceFormulation ql:XPath ;
+    rml:iterator "/transport/bus"
+  ];
+  rr:subjectMap [
+    rr:template "http://trans.example.com/bus/{@id}";
+    rr:class ex:Transport ;  
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:type ;
+    rr:objectMap [
+      rr:template "http://trans.example.com/vehicle/{@type}";
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:stop;
+    rr:objectMap [
+      rr:parentTriplesMap <#StopMapping> 
+    ]
+  ].
+
+  <#AirportMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:referenceFormulation ql:CSV
+  ];
+  rr:subjectMap [
+    rr:template "http://airport.example.com/{id}";
+    rr:class ex:Stop 
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:latlong;
+    rr:objectMap [
+      rr:parentTriplesMap <#LocationMapping_CSV> 
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:route;
+    rr:objectMap [
+      rr:parentTriplesMap <#TransportMapping> ;
+      rr:joinCondition [
+        rr:child "bus";
+        rr:parent "bus/@id"
+      ]
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:location;
+    rr:objectMap [
+      rr:parentTriplesMap <#VenueMapping> ;
+      rr:joinCondition [
+        rr:child "city";
+        rr:parent "location.city"
+      ]
+    ]
+  ].
+  
+````
+Notice in the previous mapping that there are pieces of RDF generated as result of translating the files. Nevertheless, there are some properties that link resources of those pieces using a join condition.
+
+In order to generate an RDF file with the materialised, Helio must be ran as follows:
+````
+java -jar materialiser-X.X.X.jar --mappings=mappings --write=output.ttl --close
+````
+
+Notice that in this case, since RML lacks of the expressivity necessary to configure an [asynchronous generation of the RDF](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-mappings) we used the flag *close* to specify to Helio to shutdown after the file generation. Additionally, Helio does not requires the RML mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
+
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   │─ file-1.csv
+│   │─ file-2.xml
+│   └─ file-3.json
+└──mappings
+   │─ rml-mapping-json.ttl  # An RML mapping for the json file
+   │─ rml-mapping-xml.ttl  # An RML mapping for the xml file
+   └─ rml-mapping-csv.ttl  # An RML mapping for the csv file
+````
+
+Where each of the mapping files would contain the RML mapping specification related to the type of files and the joins. 
+
+## [Publishing linked data from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-csv-files-using-rml)
+
+[Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can generate RDF  from a set of files (CSV, XML, and JSON)  using its own mapping language, but also, others like [RML](https://rml.io/) and then publish such data.  Assuming the following directory tree:
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   │─ file-1.csv
+│   │─ file-2.xml
+│   └─ file-3.json
+└──mappings
+   └─ rml-mapping.ttl  # An RML mapping for the files
+````
+Assuming the following CSV file:
+````
+id,city,bus,latitude,longitude
+6523,Brussels,25,50.901389,4.484444
+````
+Assuming the following JSON file:
+`````
+{
+  "venue":
+  [
+    { 
+      "latitude": "50.901389", 
+      "longitude": "4.484444", 
+      "location": 
+      { 
+          "continent": "EU", 
+          "country": "BE", 
+          "city": "Brussels" 
+      } 
+    }, 
+    { 
+      "latitude": "51.51334", 
+      "longitude": "-0.08901", 
+      "location": 
+      { 
+          "continent": "EU", 
+          "country": "GB", 
+          "city": "London" 
+      } 
+   }  
+  ]
+}
+`````
+Assuming the following XML file:
+`````
+<transport>
+  <bus id="25" type="SingleDecker">
+    <route>
+      <stop id="645">Airport</stop>
+      <stop id="651">Conference center</stop>
+    </route>
+    <aircondition>
+      false
+    </aircondition>
+  </bus>
+  <bus id="47" type="DoubleDecker">
+    <route>
+      <stop id="873">Central Park</stop>
+      <stop id="651">Conference center</stop>
+    </route>
+    <aircondition>
+      true
+    </aircondition>
+  </bus>
+</transport>
+`````
+Assuming the following RML mapping:
+````
+@prefix rml: <http://semweb.mmlab.be/ns/rml#>.
+@prefix ql: <http://semweb.mmlab.be/ns/ql#>.          
+@prefix rr: <http://www.w3.org/ns/r2rml#>.
+@prefix ex: <http://example.com/ns#>.
+@base <http://example.com/ns#>.
+
+
+  <#LocationMapping_CSV>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:referenceFormulation ql:CSV
+  ];
+  rr:subjectMap [
+    rr:template "http://loc.example.com/latlong/{latitude},{longitude}"
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:lat;
+    rr:objectMap [
+      rml:reference "latitude" 
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:long;
+    rr:objectMap [
+      rml:reference "longitude"
+    ]
+  ].
+
+  <#StopMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:referenceFormulation ql:XPath ;
+    rml:iterator "/transport/bus/route/stop"
+  ];
+  rr:subjectMap [ 
+    rr:template "http://trans.example.com/stop/{@id}";
+    rr:class ex:Stop 
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:stop;
+    rr:objectMap [
+      rml:reference "@id";
+      rr:datatype xsd:int 
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:stopLabel;
+    rr:objectMap  [
+      rml:reference ".";
+    ]
+  ].
+
+   <#LocationMapping_JSON>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.json" ;
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.venue[*]"
+  ];
+  rr:subjectMap [
+    rr:template "http://loc.example.com/latlong/{latitude},{longitude}"
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:lat;
+    rr:objectMap [
+      rml:reference "latitude" 
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:long;
+    rr:objectMap [
+      rml:reference "longitude"
+    ]
+  ].
+
+
+<#VenueMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.json";
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.venue[*]"
+  ];
+  rr:subjectMap 
+  [
+    rr:template "http://loc.example.com/city/{location.city}";
+    rr:class ex:City;
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:latlong;
+    rr:objectMap [
+      rr:parentTriplesMap <#LocationMapping_JSON> 
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:countryCode;
+    rr:objectMap [
+      rml:reference "location.country"
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:onContinent;
+    rr:objectMap [
+      rml:reference "location.continent"
+    ]
+  ].
+ 
+ <#TransportMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:referenceFormulation ql:XPath ;
+    rml:iterator "/transport/bus"
+  ];
+  rr:subjectMap [
+    rr:template "http://trans.example.com/bus/{@id}";
+    rr:class ex:Transport ;  
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:type ;
+    rr:objectMap [
+      rr:template "http://trans.example.com/vehicle/{@type}";
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:stop;
+    rr:objectMap [
+      rr:parentTriplesMap <#StopMapping> 
+    ]
+  ].
+
+  <#AirportMapping>
+  rml:logicalSource [
+    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:referenceFormulation ql:CSV
+  ];
+  rr:subjectMap [
+    rr:template "http://airport.example.com/{id}";
+    rr:class ex:Stop 
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:latlong;
+    rr:objectMap [
+      rr:parentTriplesMap <#LocationMapping_CSV> 
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate ex:route;
+    rr:objectMap [
+      rr:parentTriplesMap <#TransportMapping> ;
+      rr:joinCondition [
+        rr:child "bus";
+        rr:parent "bus/@id"
+      ]
+    ]
+  ];
+
+  rr:predicateObjectMap [
+    rr:predicate ex:location;
+    rr:objectMap [
+      rr:parentTriplesMap <#VenueMapping> ;
+      rr:joinCondition [
+        rr:child "city";
+        rr:parent "location.city"
+      ]
+    ]
+  ].
+  
+````
+Notice in the previous mapping that there are pieces of RDF generated as result of translating the files. Nevertheless, there are some properties that link resources of those pieces using a join condition.
+
+In order to generate an RDF and publish it as Linked Data on port *9000* , Helio must be ran as follows:
+````
+java -jar publisher-X.X.X.jar --mappings=mappings --server.port=9000
+````
+
+Notice that in this case, since RML lacks of the expressivity necessary to configure an [asynchronous generation of the RDF](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-mappings) we used the flag *close* to specify to Helio to shutdown after the file generation. Additionally, Helio does not requires the RML mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
+
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   │─ file-1.csv
+│   │─ file-2.xml
+│   └─ file-3.json
+└──mappings
+   │─ rml-mapping-json.ttl  # An RML mapping for the json file
+   │─ rml-mapping-xml.ttl  # An RML mapping for the xml file
+   └─ rml-mapping-csv.ttl  # An RML mapping for the csv file
+````
+Where each of the mapping files would contain the RML mapping specification related to the type of files and the joins. 
