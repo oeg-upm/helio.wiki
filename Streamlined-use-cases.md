@@ -4,6 +4,7 @@ The streamlined use cases are a set of generic uses of Helio, they aim at explai
 * [Publishing linked data from multiple local RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-multiple-local-rdf-files)
 * [Using a triple store with a SPARQL endpoint as Helio repository](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#using-a-triple-store-with-a-sparql-endpoint-as-helio-repository)
 * [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
+* [Materialising RDF from a set of CSV files using RML]()
 * [Publishing linked data from a CSV files using RML]()
 
 ## [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
@@ -210,4 +211,54 @@ HelioConfiguration.readConfigurationFile(configFile);
 The method *readConfigurationFile* will automatically read the Helio advanced configuration file and set up Helio to use the triple store.
 
 
-## [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
+## [Publishing linked data from an existing triple store with SPARQL without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
+
+In some scenarios perform a materialisation task to integrate herogeneous data sources is not necessary, and a user only wants to publish the RDF already stored in a triple store. For this end, the [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can be used.  **The only requirement is that the triple store must be supported by the [RD4J Repository template](https://rdf4j.org/documentation/tools/repository-configuration/)**.In this streamlined use case we are going to use a triple store (GraphDB) that publishes a SPARQL endpoint for querying at *http://localhost:7200/repositories/discovery* and another endpoint for adding triples at *http://localhost:7200/repositories/discovery/statements*.
+
+Assuming the following directory tree:
+````
+helio 
+│─ publisher-X.X.X.jar  # The publisher jar
+│─ config
+|  │─ advanced-config.json # An Helio advanced configuration file
+|  └─ sparql-repository.ttl # An RDF4J Repository configuration file
+└──mappings
+   └─   # No mappings are used for publishing the data of the triple store
+````
+
+The first thing to do is configure Helio using an [advanced configuration file](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#advanced-configuration), for detailed information of how to do so read the [Using a triple store with a SPARQL endpoint as Helio repository](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#using-a-triple-store-with-a-sparql-endpoint-as-helio-repository) streamlined use case. The file *./config/advanced-config.json* must contain the following information
+```
+{
+    "repository" : {
+			"type" : "RDF4JMemoryCache",
+			"id" : "helio-storage", # must be the same in the sparql-repository.ttl file
+			"configuration" : "./config/sparql-repository.ttl"
+	}
+}
+```
+Then, the file *./config/sparql-repository.ttl* must follow the RDF4J specification for [Repositories templates](https://rdf4j.org/documentation/tools/repository-configuration/). For this use case this file must look like the following excerpt:
+````
+@prefix sparql: <http://www.openrdf.org/config/repository/sparql#> .
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix rep: <http://www.openrdf.org/config/repository#>.
+@prefix sr: <http://www.openrdf.org/config/repository/sail#>.
+@prefix sail: <http://www.openrdf.org/config/sail#>.
+@prefix ms: <http://www.openrdf.org/config/sail/memory#>.
+
+[] a rep:Repository ;
+	rep:repositoryID "helio-storage" ; # must be the same id of the one in advanced-config.json
+	rep:repositoryImpl [
+		<http://www.openrdf.org/config/repository#repositoryType> "openrdf:SPARQLRepository";
+		sparql:query-endpoint <http://localhost:7200/repositories/discovery>; # change this IRI for the corrent endpoint sparql for querying
+		sparql:update-endpoint <http://localhost:7200/repositories/discovery/statements> ; # change this IRI for the corrent endpoint sparql for updating
+	].
+````
+Consider that if the triple store uses a unique endpoint for querying and adding triplets the same address must be used in both properties *sparql:query-endpoint* and *sparql:update-endpoint*. The previous excerpt shows a [GraphDB](http://graphdb.ontotext.com/) endpoint that has a repository called discovery.
+
+Then the [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) must be ran with the configuration of *./config/advanced-config.json*. For this end, the following command must be prompted:
+````
+java -jar publisher-X.X.X.jar --server.port=8080 --config=./config/advanced-config.json
+````
+
+Notice that the argument *mappings* was omitted since no materialisation is required. Once Helio has started it  will publish the RDF stored in the triple store, and will allow its consumption as usual, i.e., at resource, dataset, and SPARQL level. 
