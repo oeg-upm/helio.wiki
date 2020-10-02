@@ -266,7 +266,7 @@ Notice that the argument *mappings* was omitted since no materialisation is requ
 
 ## [Materialising RDF from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-csv--xml-and-json-files-using-rml)
 
-[Helio Materialiser](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users) can generate an RDF file from a set of files (CSV, XML, and JSON) using its own mapping language, but also, others like [RML](https://rml.io/).  Assuming the following directory tree:
+[Helio Materialiser](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users) can generate an RDF file from a set of files (CSV, XML, and JSON) using its own mapping language, but also, others like [RML](https://rml.io/). The following streamlined use case uses the files and mappings shown in the examples of the [RML specification](https://rml.io/specs/rml/). Assuming the following directory tree:
 ````
 helio 
 │─ materialiser-X.X.X.jar  # The materialiser jar
@@ -532,7 +532,7 @@ Where each of the mapping files would contain the RML mapping specification rela
 
 ## [Publishing linked data from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-csv--xml-and-json-files-using-rml)
 
-[Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can generate RDF  from a set of files (CSV, XML, and JSON)  using its own mapping language, but also, others like [RML](https://rml.io/) and then publish such data.  Assuming the following directory tree:
+[Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can generate RDF  from a set of files (CSV, XML, and JSON)  using its own mapping language, but also, others like [RML](https://rml.io/) and then publish such data. The following streamlined use case uses the files and mappings shown in the examples of the [RML specification](https://rml.io/specs/rml/).  Assuming the following directory tree:
 ````
 helio 
 │─ materialiser-X.X.X.jar  # The materialiser jar
