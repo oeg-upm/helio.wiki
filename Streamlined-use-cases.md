@@ -262,3 +262,6 @@ java -jar publisher-X.X.X.jar --server.port=8080 --config=./config/advanced-conf
 ````
 
 Notice that the argument *mappings* was omitted since no materialisation is required. Once Helio has started it  will publish the RDF stored in the triple store, and will allow its consumption as usual, i.e., at resource, dataset, and SPARQL level. 
+
+## [Materialising RDF from a set of CSV files using RML]()
+## [Publishing linked data from a CSV files using RML]()
