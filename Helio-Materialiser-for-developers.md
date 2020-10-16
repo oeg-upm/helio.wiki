@@ -51,7 +51,7 @@ The [HelioMaterialiserMapping](https://oeg-upm.github.io/helio-framework/helio/f
 // 1. Building a data source
 JsonObject providerConfiguration = new JsonObject();
 providerConfiguration.addProperty("file","./my-file.json");
-DataProvider memoryProvider = new FileProvider(object1);
+DataProvider memoryProvider = new FileProvider();
 memoryProvider.configure(providerConfiguration);
 
 JsonObject handlerConfiguration = new JsonObject();
