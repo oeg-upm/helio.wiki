@@ -6,7 +6,7 @@ Download the latest [Helio Publisher](https://github.com/oeg-upm/helio/releases)
 
 * **--server.port=** (mandatory): specifies in which port Helio will run the service.
 * **--mappings=** (optional): specifies the directory where the mapping files are located. The mapping files must be express in any supported format, additionally, different supported formats can be used at the same time to feed Helio. Currently, three mapping languages are supported the Helio mapping, [RML](https://rml.io/specs/rml/), or [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). **If this parameter is not specified Helio will not provide any RDF, therefore, unless the repository of Helio is an existing triple store no data will be handled**
-* **--config=** (optional): specifies a file in which advanced configuration parameters can be found.
+* **--config=** (optional): specifies a file in which [advanced configuration parameters](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#advanced-configuration) can be found.
 
 Notice that the arguments *mappings* and *config* are explained in detailed in the Helio for users section [Helio Materialiser](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#materialiser_qstart). 
 
