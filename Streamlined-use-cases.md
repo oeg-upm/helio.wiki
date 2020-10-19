@@ -535,7 +535,7 @@ Where each of the mapping files would contain the RML mapping specification rela
 [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can generate RDF  from a set of files (CSV, XML, and JSON)  using its own mapping language, but also, others like [RML](https://rml.io/) and then publish such data. The following streamlined use case uses the files and mappings shown in the examples of the [RML specification](https://rml.io/specs/rml/).  Assuming the following directory tree:
 ````
 helio 
-│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ publisher-X.X.X.jar  # The materialiser jar
 │─ data
 │   │─ file-1.csv
 │   │─ file-2.xml
