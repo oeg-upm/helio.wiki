@@ -779,7 +779,7 @@ In order to generate an RDF and publish it as Linked Data on port *9000* , Helio
 java -jar publisher-X.X.X.jar --mappings=mappings --server.port=9000
 ````
 
-Notice that in this case, since RML lacks of the expressivity necessary to configure an [asynchronous generation of the RDF](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-mappings) we used the flag *close* to specify to Helio to shutdown after the file generation. Additionally, Helio does not requires the RML mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
+Notice that in this case, since RML lacks of the expressivity necessary to configure an [asynchronous generation of the RDF](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#helio-mappings). Additionally, Helio does not requires the RML mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
 
 ````
 helio 
