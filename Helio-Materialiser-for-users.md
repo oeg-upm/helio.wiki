@@ -7,7 +7,7 @@ Download the latest [Helio Materialiser release](https://github.com/oeg-upm/heli
 * **--mappings=** (mandatory): specifies the directory where the mapping files are located (bear in mind that Helio will put together all the mappings files creating a single one in memory). The mapping files must be express in any supported format, additionally, different supported formats can be used at the same time to feed Helio. Currently, three mapping languages are supported the Helio mapping, [RML](https://rml.io/specs/rml/), or [Wot-Mappings](http://iot.linkeddata.es/def/wot-mappings/index-en.html). 
 * **--write=** (optional): specifies a file in which the generated RDF will be written, the output format will be [Turtle](https://www.w3.org/TR/turtle/).
 * **--close** (optional): specifies to Helio to shutdown the process after the data is generated, shutting down the asynchronous Data Sources and background threads.
-* **--config=** (optional): specifies a file in which advanced configuration parameters can be found. 
+* **--config=** (optional): specifies a file in which [advanced configuration parameters](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#advanced-configuration) can be found. 
 
 In order to run Helio, the following command can be ran:
 ````
