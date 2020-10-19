@@ -115,7 +115,9 @@ HelioConfiguration.instantiateCache(JsonObject jsonObject)  // Reads from a Json
 ````
 
 ## [Helio plugins](#plugins)
-Helio is meant to provide easy mechanisms to extends its functionalities, for this end, a dynamic system to load plugins have been developed. Users can develop their own plugins, compile a jar, and reference the developed components in the mappings. Information of how develop the plugins and use them is detailed in the [plugins repository](https://github.com/oeg-upm/helio-plugins). Once the plugin is developed, it has to be compiled into a jar, and such jar allocated in the plugin folder that Helio will read. As a result, the new components present in the jar will be available to be invoked in the mappings, or in the configuration file (like a repository umplementation).
+Helio is meant to provide easy mechanisms to extends its functionalities, for this end, a dynamic system to load plugins have been developed. Users can develop their own plugins, compile a jar, and reference the developed components in the mappings. Information of how develop the plugins and use them is detailed in the [plugins repository](https://github.com/oeg-upm/helio-plugins). Once the plugin is developed, it has to be compiled into a jar, and such jar allocated in a plugin folder that Helio will can read, for this end check the [Helio Advanced Configuration](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#advanced-configuration) to use the plugins in the materialiser or publisher; otherwise check the previous section to setup Helio plugins from code. As a result, the new components present in the jar will be available to be invoked in the mappings, or in the configuration file (like a repository implementation). 
+
+
 
 ## [Helio Java Docs](#java-docs)
 The [Java Docs for the Helio materialiser](https://oeg-upm.github.io/helio-framework/) are available online.
