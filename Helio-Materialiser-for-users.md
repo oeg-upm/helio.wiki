@@ -206,9 +206,7 @@ Using the argument *--config=* Helio can be provided with a file containing para
 ````
 {
 	"base_uri" : "http://helio.linkeddata.es/",
-	"plugins" : { 
-		"folder" : "./plugins"
-	},	
+	"plugins" : [ ... ],	
 	"threads"  : {
 		"injecting_data" : 100,
 		"splitting_data" : 100,
@@ -224,7 +222,7 @@ Using the argument *--config=* Helio can be provided with a file containing para
 All the fields in the file are optional, and thus a partial version of the previous file can be provided as input. The functionalities related to each field are the following:
 
  * **base_uri** defines the URI that Helio will take as *base* when generating the RDF, default is *http://helio.linkeddata.es/*, however  in some cases it can be convenient modify the base URI.
- * **plugins** points to a directory where the Helio plugins (jar files) are allocated. The classes allocated in those plugins can be used in the mappings as data providers or data handlers. More information about the available plugins can be found in the [Helio Plugins](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-developers#helio-plugins) section in the Helio for developers document.
+ * **plugins** is an array containing the configuration of Helio plugins. The way in which the plugins must be configure is specified in the [Helio Plugins](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-developers#helio-plugins) repository.
  * **threads** defines the number of threads used by Helio when generating the RDF. There are three kind of threads: threads for injecting the generated RDF into the memory of Helio, threads splitting data that defines the number of data chunks handled in parallel by Helio, and the linking threads that Helio uses to apply the linking rules.
  * **repository** allows to define the internal repository used by Helio. The repository requires to be provided with the name of a valid implementation of the [MaterialiserCache](https://oeg-upm.github.io/helio-framework/), check the [list of available ones](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users/_edit#helio-components) to know more about the available ones and what they need to be configured. In this example the type provided is *RDF4JMemoryCache*, and is been configured with an [RDF4J Repository Template](https://rdf4j.org/documentation/tools/repository-configuration/) allocated in *./repositories-conf/sparql-repository.ttl*.
 
