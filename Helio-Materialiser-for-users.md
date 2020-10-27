@@ -8,6 +8,7 @@ Download the latest [Helio Materialiser release](https://github.com/oeg-upm/heli
 * **--write=** (optional): specifies a file in which the generated RDF will be written, the output format will be [Turtle](https://www.w3.org/TR/turtle/).
 * **--close** (optional): specifies to Helio to shutdown the process after the data is generated, shutting down the asynchronous Data Sources and background threads.
 * **--config=** (optional): specifies a file in which [advanced configuration parameters](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users#advanced-configuration) can be found. 
+* **--clear** (optional): flushes the Helio cache before generating the new RDF removing any other RDF generated previously. 
 
 In order to run Helio, the following command can be ran:
 ````
