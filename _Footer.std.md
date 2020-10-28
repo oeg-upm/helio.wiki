@@ -1,1 +1,1 @@
-© Powered by [OEG](http://www.oeg-upm.net/), designed by [Andrea Cimmino](https://dblp.uni-trier.de/pers/hd/c/Cimmino:Andrea) and [Raúl García Castro](https://dblp.uni-trier.de/pers/hd/g/Garc=iacute=a=Castro:Ra=uacute=l).
+© Powered by [OEG](http://www.oeg-upm.net/), designed by [Andrea Cimmino](https://dblp.uni-trier.de/pers/hd/c/Cimmino:Andrea) and [Raúl García Castro](https://dblp.uni-trier.de/pers/hd/g/Garc=iacute=a=Castro:Ra=uacute=l). Collaborators: [Juan Cano-Benito](https://github.com/juancanobenito)
