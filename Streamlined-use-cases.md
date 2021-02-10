@@ -163,7 +163,6 @@ The first thing to do is create an Helio [advanced configuration file](https://g
 ```
 {
     "repository" : {
-			"type" : "RDF4JMemoryCache",
 			"id" : "helio-storage", # must be the same in the sparql-repository.ttl file
 			"configuration" : "./config/sparql-repository.ttl"
 	}
