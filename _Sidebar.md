@@ -20,5 +20,7 @@
     * [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
     * [Materialising RDF from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-csv--xml-and-json-files-using-rml)
     * [Publishing linked data from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-csv--xml-and-json-files-using-rml)
+    * [Materialising RDF from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-json-file-using-helio-mappings)
+    * [Publishing linked data from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-json-file-using-helio-mappings)
 * [Use cases and examples (coming soon)](#)
     
