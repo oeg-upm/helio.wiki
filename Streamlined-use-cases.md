@@ -6,8 +6,8 @@ The streamlined use cases are a set of generic uses of Helio, they aim at explai
 * [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
 * [Materialising RDF from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-csv--xml-and-json-files-using-rml)
 * [Publishing linked data from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-csv--xml-and-json-files-using-rml)
-* [Materialising RDF from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-csv--xml-and-json-files-using-rml)
-* [Publishing linked data from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-csv--xml-and-json-files-using-rml)
+* [Materialising RDF from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-json-file-using-helio-mappings)
+* [Publishing linked data from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-json-file-using-helio-mappings)
 
 ## [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
 [Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can be used to publish existing RDF stored in one file. Assuming the following directory tree:
@@ -798,6 +798,6 @@ helio
 Where each of the mapping files would contain the RML mapping specification related to the type of files and the joins. 
 
 
+## [Materialising RDF from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-json-file-using-helio-mappings)
+## [Publishing linked data from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-json-file-using-helio-mappings)
 
-## Materialising RDF from a JSON file using Helio mappings
-## Publishing linked data from a JSON file using Helio mappings
