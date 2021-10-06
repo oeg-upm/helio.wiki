@@ -932,6 +932,43 @@ In order to generate an RDF file with the materialised, Helio must be ran as fol
 java -jar materialiser-X.X.X.jar --mappings=mappings --write=output.ttl --close
 ````
 
+Assuming that all the above process has been carried out correctly, data such as the following can be obtained:
+````
+<http://sensorize.linkeddata.es/resource/CO2eq/Madrid_40*3302_-3*4727_05-10-2021_15~13~11>
+        a       <https://bimerr.iot.linkeddata.es/def/weather#WeatherProperty> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#locationOfMeasurement>
+                <https://bimerr.iot.linkeddata.es/def/weather#Internal> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#observedInSeason>
+                <https://bimerr.iot.linkeddata.es/def/weather#Fall> ;
+        <https://saref.etsi.org/core/hasTimeStamp>
+                "05/10/2021 15:13:11"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        <https://saref.etsi.org/core/hasValue>
+                420.0 ;
+        <https://saref.etsi.org/core/isMeasuredIn>
+                <http://www.ontology-of-units-of-measure.org/resource/om-2/partsPerMillion> ;
+        <https://saref.etsi.org/core/measurementMadeBy>
+                <http://sensorize.linkeddata.es/resource/Device/Madrid_40*3302_-3*4727_05-10-2021_15~13~11_RP1/Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)/CO2eq> ;
+        <https://saref.etsi.org/core/relatesToProperty>
+                <https://bimerr.iot.linkeddata.es/def/weather#CO2eq> .
+
+<http://sensorize.linkeddata.es/resource/TVOC/Madrid_40*3302_-3*4727_05-10-2021_15~13~11>
+        a       <https://bimerr.iot.linkeddata.es/def/weather#WeatherProperty> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#locationOfMeasurement>
+                <https://bimerr.iot.linkeddata.es/def/weather#Internal> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#observedInSeason>
+                <https://bimerr.iot.linkeddata.es/def/weather#Fall> ;
+        <https://saref.etsi.org/core/hasTimeStamp>
+                "05/10/2021 15:13:11"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        <https://saref.etsi.org/core/hasValue>
+                6.0 ;
+        <https://saref.etsi.org/core/isMeasuredIn>
+                <https://bimerr.iot.linkeddata.es/def/weather#partsPerBillion> ;
+        <https://saref.etsi.org/core/measurementMadeBy>
+                <http://sensorize.linkeddata.es/resource/Device/Madrid_40*3302_-3*4727_05-10-2021_15~13~11_RP1/Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)/TVOC> ;
+        <https://saref.etsi.org/core/relatesToProperty>
+                <https://bimerr.iot.linkeddata.es/def/weather#TVOC> .
+````
+
 Notice that in this case, we used the flag *close* to specify to Helio to shutdown after the file generation. Additionally, Helio does not requires the Helio mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
 
 ````
@@ -1079,6 +1116,43 @@ Notice that in this case of mapping, regular expressions are used, this is becau
 In order to generate an RDF and publish it as Linked Data on port *9000* , Helio must be ran as follows:
 ````
 java -jar publisher-X.X.X.jar --mappings=mappings --server.port=9000
+````
+
+Assuming that all the above process has been carried out correctly, data such as the following can be obtained:
+````
+<http://sensorize.linkeddata.es/resource/CO2eq/Madrid_40*3302_-3*4727_05-10-2021_15~13~11>
+        a       <https://bimerr.iot.linkeddata.es/def/weather#WeatherProperty> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#locationOfMeasurement>
+                <https://bimerr.iot.linkeddata.es/def/weather#Internal> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#observedInSeason>
+                <https://bimerr.iot.linkeddata.es/def/weather#Fall> ;
+        <https://saref.etsi.org/core/hasTimeStamp>
+                "05/10/2021 15:13:11"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        <https://saref.etsi.org/core/hasValue>
+                420.0 ;
+        <https://saref.etsi.org/core/isMeasuredIn>
+                <http://www.ontology-of-units-of-measure.org/resource/om-2/partsPerMillion> ;
+        <https://saref.etsi.org/core/measurementMadeBy>
+                <http://sensorize.linkeddata.es/resource/Device/Madrid_40*3302_-3*4727_05-10-2021_15~13~11_RP1/Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)/CO2eq> ;
+        <https://saref.etsi.org/core/relatesToProperty>
+                <https://bimerr.iot.linkeddata.es/def/weather#CO2eq> .
+
+<http://sensorize.linkeddata.es/resource/TVOC/Madrid_40*3302_-3*4727_05-10-2021_15~13~11>
+        a       <https://bimerr.iot.linkeddata.es/def/weather#WeatherProperty> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#locationOfMeasurement>
+                <https://bimerr.iot.linkeddata.es/def/weather#Internal> ;
+        <https://bimerr.iot.linkeddata.es/def/weather#observedInSeason>
+                <https://bimerr.iot.linkeddata.es/def/weather#Fall> ;
+        <https://saref.etsi.org/core/hasTimeStamp>
+                "05/10/2021 15:13:11"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        <https://saref.etsi.org/core/hasValue>
+                6.0 ;
+        <https://saref.etsi.org/core/isMeasuredIn>
+                <https://bimerr.iot.linkeddata.es/def/weather#partsPerBillion> ;
+        <https://saref.etsi.org/core/measurementMadeBy>
+                <http://sensorize.linkeddata.es/resource/Device/Madrid_40*3302_-3*4727_05-10-2021_15~13~11_RP1/Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)/TVOC> ;
+        <https://saref.etsi.org/core/relatesToProperty>
+                <https://bimerr.iot.linkeddata.es/def/weather#TVOC> .
 ````
 
 Additionally, Helio does not requires the Helio mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
