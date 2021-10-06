@@ -346,7 +346,7 @@ Assuming the following RML mapping:
 
   <#LocationMapping_CSV>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:source "./data/file-1.csv" ;
     rml:referenceFormulation ql:CSV
   ];
   rr:subjectMap [
@@ -369,7 +369,7 @@ Assuming the following RML mapping:
 
   <#StopMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:source "./data/file-3.xml" ;
     rml:referenceFormulation ql:XPath ;
     rml:iterator "/transport/bus/route/stop"
   ];
@@ -393,7 +393,7 @@ Assuming the following RML mapping:
 
    <#LocationMapping_JSON>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.json" ;
+    rml:source "./data/file-2.json" ;
     rml:referenceFormulation ql:JSONPath ;
     rml:iterator "$.venue[*]"
   ];
@@ -417,7 +417,7 @@ Assuming the following RML mapping:
 
 <#VenueMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.json";
+    rml:source "./data/file-2.json";
     rml:referenceFormulation ql:JSONPath ;
     rml:iterator "$.venue[*]"
   ];
@@ -447,7 +447,7 @@ Assuming the following RML mapping:
  
  <#TransportMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:source "./data/file-3.xml" ;
     rml:referenceFormulation ql:XPath ;
     rml:iterator "/transport/bus"
   ];
@@ -472,7 +472,7 @@ Assuming the following RML mapping:
 
   <#AirportMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:source "./data/file-1.csv" ;
     rml:referenceFormulation ql:CSV
   ];
   rr:subjectMap [
@@ -612,7 +612,7 @@ Assuming the following RML mapping:
 
   <#LocationMapping_CSV>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:source "./data/file-1.csv" ;
     rml:referenceFormulation ql:CSV
   ];
   rr:subjectMap [
@@ -635,7 +635,7 @@ Assuming the following RML mapping:
 
   <#StopMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:source "./data/file-3.xml" ;
     rml:referenceFormulation ql:XPath ;
     rml:iterator "/transport/bus/route/stop"
   ];
@@ -659,7 +659,7 @@ Assuming the following RML mapping:
 
    <#LocationMapping_JSON>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.json" ;
+    rml:source "./data/file-2.json" ;
     rml:referenceFormulation ql:JSONPath ;
     rml:iterator "$.venue[*]"
   ];
@@ -683,7 +683,7 @@ Assuming the following RML mapping:
 
 <#VenueMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.json";
+    rml:source "./data/file-2.json";
     rml:referenceFormulation ql:JSONPath ;
     rml:iterator "$.venue[*]"
   ];
@@ -713,7 +713,7 @@ Assuming the following RML mapping:
  
  <#TransportMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.xml" ;
+    rml:source "./data/file-3.xml" ;
     rml:referenceFormulation ql:XPath ;
     rml:iterator "/transport/bus"
   ];
@@ -738,7 +738,7 @@ Assuming the following RML mapping:
 
   <#AirportMapping>
   rml:logicalSource [
-    rml:source "./data/test-mixed-1-data.csv" ;
+    rml:source "./data/file-1.csv" ;
     rml:referenceFormulation ql:CSV
   ];
   rr:subjectMap [
