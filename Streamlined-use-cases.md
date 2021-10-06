@@ -799,5 +799,299 @@ Where each of the mapping files would contain the RML mapping specification rela
 
 
 ## [Materialising RDF from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-json-file-using-helio-mappings)
+
+[Helio Materialiser](https://github.com/oeg-upm/helio/wiki/Helio-Materialiser-for-Users) can generate an RDF file from a JSON file using its own mapping language. The following streamlined use case uses the files and mappings of a JSON data-source, and Helio mappings language. Assuming the following directory tree:
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   └─ file.json
+└──mappings
+   └─ helio-mapping.json   # An Helio mapping for the json file
+````
+
+Assuming the following JSON file:
+`````
+{
+    "Sensors": [
+        {
+            "model": "Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)",
+            "port": "Bus port",
+            "value": 420.0,
+            "unit_of_measure": "http://www.ontology-of-units-of-measure.org/resource/om-2/partsPerMillion",
+            "measure_property": "CO2eq",
+            "Time": {
+                "date": "05-10-2021",
+                "time": "15~13~11",
+                "timeStamp": "05/10/2021 15:13:11",
+                "season": "Fall"
+            },
+            "Location": {
+                "str_lat": "40*3302",
+                "str_lon": "-3*4727",
+                "region_name": "Madrid",
+            }
+        },
+        {
+            "model": "Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)",
+            "port": "Bus port",
+            "value": 6.0,
+            "unit_of_measure": "https://bimerr.iot.linkeddata.es/def/weather#partsPerBillion",
+            "measure_property": "TVOC(Total Volatile Organic Compounds)",
+            "Time": {
+                "date": "05-10-2021",
+                "time": "15~13~11",
+                "timeStamp": "05/10/2021 15:13:11",
+                "season": "Fall"
+            },
+        "Location": {
+            "str_lat": "40*3302",
+            "str_lon": "-3*4727",
+            "region_name": "Madrid",
+        }
+    }
+    ]
+}
+`````
+Assuming the following Helio sources-set mapping:
+````
+{
+    "datasources": [
+        {
+            "id": "Sensors Datasource",
+            "handler": {
+                "type": "JsonHandler",
+                "iterator": "$.Sensors.[*]"
+            },
+            "provider": {
+                "type": "FileProvider",
+                "file": "../Example/source.json"
+            }
+        }
+    ],
+
+    "resource_rules": [
+        {
+            "id": "Sensors Measurement",
+            "datasource_ids": [
+                "Sensors Datasource"
+            ],
+            "subject": "http://sensorize.linkeddata.es/resource/[REGEXP_REPLACE({$.measure_property}, '\\([^\\)]+\\)', '')]/{$.Location.region_name}_{$.Location.str_lat}_{$.Location.str_lon}_{$.Time.date}_{$.Time.time}",
+            "properties": [
+                {
+                    "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                    "object": "https://bimerr.iot.linkeddata.es/def/weather#WeatherProperty",
+                    "is_literal": "False"
+                },
+                {
+                    "predicate": "https://saref.etsi.org/core/relatesToProperty",
+                    "object" : "https://bimerr.iot.linkeddata.es/def/weather#[REGEXP_REPLACE({$.measure_property}, '\\([^\\)]+\\)', '')]",
+                    "is_literal" : "False"
+                },
+                {
+                    "predicate" : "https://saref.etsi.org/core/measurementMadeBy", 
+                    "object" : "http://sensorize.linkeddata.es/resource/Device/{$.Location.region_name}_{$.Location.str_lat}_{$.Location.str_lon}_{$.Time.date}_{$.Time.time}_RP1/{$.model}/[REGEXP_REPLACE({$.measure_property}, '\\([^\\)]+\\)', '')]",
+                    "is_literal" : "False"
+                },
+                {
+                    "predicate" : "https://saref.etsi.org/core/hasValue", 
+                    "object" : "{$.value}",
+                    "is_literal" : "True",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+                },
+                {
+                    "predicate" : "https://saref.etsi.org/core/hasTimeStamp", 
+                    "object" : "{$.Time.timeStamp}",
+                    "is_literal" : "True",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+                },
+                {
+                    "predicate": "https://bimerr.iot.linkeddata.es/def/weather#locationOfMeasurement",
+                    "object": "https://bimerr.iot.linkeddata.es/def/weather#Internal",
+                    "is_literal": "False"
+                },
+                {
+                    "predicate": "https://bimerr.iot.linkeddata.es/def/weather#observedInSeason",
+                    "object": "https://bimerr.iot.linkeddata.es/def/weather#{$.Time.season}",
+                    "is_literal": "False"
+                },
+                {
+                    "predicate": "https://saref.etsi.org/core/isMeasuredIn",
+                    "object": "{$.unit_of_measure}",
+                    "is_literal": "False"
+                }
+            ]
+        }
+    ]
+}
+````
+Notice that in this case of mapping, regular expressions are used, this is because Helio provides through its mappings the use of the [H2 library](https://www.h2database.com/html/main.html) to provide more versatility to the mappings.
+
+In order to generate an RDF file with the materialised, Helio must be ran as follows:
+````
+java -jar materialiser-X.X.X.jar --mappings=mappings --write=output.ttl --close
+````
+
+Notice that in this case, we used the flag *close* to specify to Helio to shutdown after the file generation. Additionally, Helio does not requires the Helio mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
+
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   └─ file.json
+└──mappings
+   │─ helio-mapping-source.json  # An Helio mapping for the file that gives the sources set
+   │─ helio-mapping-source-location.json  # An Helio mapping for the file that gives the rules set for location data-source
+   └─ helio-mapping-rules-sensor.json   # An Helio mapping for the file that gives the rules set for sensor data-source
+````
+
+Where each of the mapping files would contain the Helio mapping for different categories.
+
 ## [Publishing linked data from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-a-json-file-using-helio-mappings)
 
+[Helio Publisher](https://github.com/oeg-upm/helio/wiki/Helio-Publisher) can generate and publish RDF file from a JSON file using its own mapping language. The following streamlined use case uses the files and mappings of a JSON data-source, and Helio mappings language. Assuming the following directory tree:
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   └─ file.json
+└──mappings
+   └─ helio-mapping.json   # An Helio mapping for the json file
+````
+
+Assuming the following JSON file:
+`````
+{
+    "Sensors": [
+        {
+            "model": "Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)",
+            "port": "Bus port",
+            "value": 420.0,
+            "unit_of_measure": "http://www.ontology-of-units-of-measure.org/resource/om-2/partsPerMillion",
+            "measure_property": "CO2eq",
+            "Time": {
+                "date": "05-10-2021",
+                "time": "15~13~11",
+                "timeStamp": "05/10/2021 15:13:11",
+                "season": "Fall"
+            },
+            "Location": {
+                "str_lat": "40*3302",
+                "str_lon": "-3*4727",
+                "region_name": "Madrid",
+            }
+        },
+        {
+            "model": "Grove_-_VOC_and_eCO2_Gas_Sensor(SGP30)",
+            "port": "Bus port",
+            "value": 6.0,
+            "unit_of_measure": "https://bimerr.iot.linkeddata.es/def/weather#partsPerBillion",
+            "measure_property": "TVOC(Total Volatile Organic Compounds)",
+            "Time": {
+                "date": "05-10-2021",
+                "time": "15~13~11",
+                "timeStamp": "05/10/2021 15:13:11",
+                "season": "Fall"
+            },
+        "Location": {
+            "str_lat": "40*3302",
+            "str_lon": "-3*4727",
+            "region_name": "Madrid",
+        }
+    }
+    ]
+}
+`````
+Assuming the following Helio sources-set mapping:
+````
+{
+    "datasources": [
+        {
+            "id": "Sensors Datasource",
+            "handler": {
+                "type": "JsonHandler",
+                "iterator": "$.Sensors.[*]"
+            },
+            "provider": {
+                "type": "FileProvider",
+                "file": "../Example/source.json"
+            }
+        }
+    ],
+
+    "resource_rules": [
+        {
+            "id": "Sensors Measurement",
+            "datasource_ids": [
+                "Sensors Datasource"
+            ],
+            "subject": "http://sensorize.linkeddata.es/resource/[REGEXP_REPLACE({$.measure_property}, '\\([^\\)]+\\)', '')]/{$.Location.region_name}_{$.Location.str_lat}_{$.Location.str_lon}_{$.Time.date}_{$.Time.time}",
+            "properties": [
+                {
+                    "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+                    "object": "https://bimerr.iot.linkeddata.es/def/weather#WeatherProperty",
+                    "is_literal": "False"
+                },
+                {
+                    "predicate": "https://saref.etsi.org/core/relatesToProperty",
+                    "object" : "https://bimerr.iot.linkeddata.es/def/weather#[REGEXP_REPLACE({$.measure_property}, '\\([^\\)]+\\)', '')]",
+                    "is_literal" : "False"
+                },
+                {
+                    "predicate" : "https://saref.etsi.org/core/measurementMadeBy", 
+                    "object" : "http://sensorize.linkeddata.es/resource/Device/{$.Location.region_name}_{$.Location.str_lat}_{$.Location.str_lon}_{$.Time.date}_{$.Time.time}_RP1/{$.model}/[REGEXP_REPLACE({$.measure_property}, '\\([^\\)]+\\)', '')]",
+                    "is_literal" : "False"
+                },
+                {
+                    "predicate" : "https://saref.etsi.org/core/hasValue", 
+                    "object" : "{$.value}",
+                    "is_literal" : "True",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+                },
+                {
+                    "predicate" : "https://saref.etsi.org/core/hasTimeStamp", 
+                    "object" : "{$.Time.timeStamp}",
+                    "is_literal" : "True",
+                    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+                },
+                {
+                    "predicate": "https://bimerr.iot.linkeddata.es/def/weather#locationOfMeasurement",
+                    "object": "https://bimerr.iot.linkeddata.es/def/weather#Internal",
+                    "is_literal": "False"
+                },
+                {
+                    "predicate": "https://bimerr.iot.linkeddata.es/def/weather#observedInSeason",
+                    "object": "https://bimerr.iot.linkeddata.es/def/weather#{$.Time.season}",
+                    "is_literal": "False"
+                },
+                {
+                    "predicate": "https://saref.etsi.org/core/isMeasuredIn",
+                    "object": "{$.unit_of_measure}",
+                    "is_literal": "False"
+                }
+            ]
+        }
+    ]
+}
+````
+Notice that in this case of mapping, regular expressions are used, this is because Helio provides through its mappings the use of the [H2 library](https://www.h2database.com/html/main.html) to provide more versatility to the mappings.
+
+In order to generate an RDF and publish it as Linked Data on port *9000* , Helio must be ran as follows:
+````
+java -jar publisher-X.X.X.jar --mappings=mappings --server.port=9000
+````
+
+Additionally, Helio does not requires the Helio mappings to be written all in one single file. Instead, Helio will read all the mappings located in the folder mapping and create a unique mapping in memory. This very same streamlined use case could rely on different mapping files, for instance:
+
+````
+helio 
+│─ materialiser-X.X.X.jar  # The materialiser jar
+│─ data
+│   └─ file.json
+└──mappings
+   │─ helio-mapping-source.json  # An Helio mapping for the file that gives the sources set
+   │─ helio-mapping-source-location.json  # An Helio mapping for the file that gives the rules set for location data-source
+   └─ helio-mapping-rules-sensor.json   # An Helio mapping for the file that gives the rules set for sensor data-source
+````
+
+Where each of the mapping files would contain the Helio mapping for different categories.
