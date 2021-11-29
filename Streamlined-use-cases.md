@@ -3,7 +3,7 @@ The streamlined use cases are a set of generic uses of Helio, they aim at explai
 * [Publishing linked data from one local RDF file](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-one-local-rdf-file)
 * [Publishing linked data from multiple local RDF files](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-multiple-local-rdf-files)
 * [Using a triple store with a SPARQL endpoint as Helio repository](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#using-a-triple-store-with-a-sparql-endpoint-as-helio-repository)
-* [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-without-materialising)
+* [Publishing linked data from an existing triple store without materialising](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-an-existing-triple-store-with-sparql-without-materialising)
 * [Materialising RDF from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-csv--xml-and-json-files-using-rml)
 * [Publishing linked data from CSV,  XML, and JSON files using RML](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#publishing-linked-data-from-csv--xml-and-json-files-using-rml)
 * [Materialising RDF from a JSON file using Helio mappings](https://github.com/oeg-upm/helio/wiki/Streamlined-use-cases#materialising-rdf-from-a-json-file-using-helio-mappings)
